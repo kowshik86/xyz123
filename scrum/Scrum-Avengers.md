@@ -28,8 +28,8 @@
 
 
 
-### <Person 3>
+### <Kowshik>
 
 * Functional Requirements and Basic Components of app. I'm thinking of creating a device API service to handle the core hardware integrations needed for pothole detection. My current idea is to build a unified interface that manages camera, location, and sensor access.
-* https://github.com/vnr-ibt-july-2025/potholemapper/issues/22
+* *Next task:* Prototype one Device API
 * TL score (0-100) : 
