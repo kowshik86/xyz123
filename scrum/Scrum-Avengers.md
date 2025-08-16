@@ -21,7 +21,8 @@
 
 ### Charan
 
-* I chose tech stack and completed basic development setup using React Native , addressed comments on it, and also checked out the code and successfully ran the dev setup.  
+* I chose tech stack and completed basic development setup using React Native , addressed comments on it, and also checked out the code and successfully ran the dev setup.
+* Pull request url : (https://github.com/vnr-ibt-july-2025/potholemapper/pull/63)
 * *Next task:* Take the wireframe from the Product team and continue creating placeholder pages as per the wireframe , Implemented the Landing Page as part of placeholder pages
 
 
@@ -32,3 +33,9 @@
 * *Next task:* Prototype one Device API  
 * TL score (0-100) :  
 
+### <Person 2>
+
+* <updates on currently assigned tasks>
+* <url to any pull requests>
+* <url to any newly assigned tasks during the scrum>
+* TL score (0-100) : <leave this empty for the TL-self>
