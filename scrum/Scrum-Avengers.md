@@ -27,7 +27,7 @@
 
 ### Kowshik  
 
-* Functional Requirements and Basic Components of app. I'm thinking of creating a device API service to handle the core hardware integrations needed for pothole detection. My current idea is to build a unified interface that manages camera, location, and sensor access.  
+* Functional Requirements and Basic Components of app. He is thinking of creating a device API service to handle the core hardware integrations needed for pothole detection. His idea is to build a unified interface that manages camera, location, and sensor access.  
 
 * *Next task:* Prototype one Device API  
 * TL score (0-100) :  
