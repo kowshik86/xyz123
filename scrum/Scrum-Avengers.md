@@ -21,14 +21,12 @@
 
 ### Charan
 
-* I chose tech stack and completed basic development setup using React Native , addressed comments on it, and also checked out the code and successfully ran the dev setup.
-
-*  
+* I chose tech stack and completed basic development setup using React Native , addressed comments on it, and also checked out the code and successfully ran the dev setup.  
 * *Next task:* Take the wireframe from the Product team and continue creating placeholder pages as per the wireframe , Implemented the Landing Page as part of placeholder pages
 
 
 
-### <Kowshik>
+### Kowshik
 
 * Functional Requirements and Basic Components of app. I'm thinking of creating a device API service to handle the core hardware integrations needed for pothole detection. My current idea is to build a unified interface that manages camera, location, and sensor access.
 * *Next task:* Prototype one Device API
