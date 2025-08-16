@@ -10,6 +10,13 @@
 * *Next task:* Take the wireframe from the Product team and create placeholder pages as per the wireframe – Login page.
 * TL score (0-100) : 
 
+### Bhavya  
+
+* **Completed:** Designed the Data Flow Diagram, addressed comments on it, and also checked out the code and successfully ran the dev setup.  
+* Pull request url : (https://github.com/vnr-ibt-july-2025/potholemapper/pull/63)
+* **Next Task:** Take the wireframe from the Product team and create placeholder pages as per the wireframe – Report Hole Page.  
+
+* **TL score (0-100):**  
 
 ### Manish
 
