@@ -40,7 +40,12 @@
 * *Next task:* Prototype one Device API  
 * TL score (0-100) :  
 
-### <Person 2>
+### Nithya  
+
+* Coordinated on the device API integration plan, got the app running in Expo Go, and shared a screenshot of the interface. Looked into setting up unified access for camera, GPS, and sensors to support detection features.  
+
+* *Next task:* Build the Device API wrapper (camera/GPS/sensors), add basic accelerometer detection logic, and create a demo screen in Expo Go.  
+* TL score (0-100):  
 
 * <updates on currently assigned tasks>
 * <url to any pull requests>
