@@ -36,4 +36,4 @@
 * Analyzed and explored various algorithms of pre-trained APIs and updated in `design.md`
 * Issue: #2
 * Newly assigned task: Configure the pre-trained API (#40)
-* TL score (0-100): 100
+* TL score (0-100): 
