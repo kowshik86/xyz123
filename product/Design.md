@@ -7,13 +7,14 @@ This project is a smart pothole detection and management system that connects co
 
 Municipal authorities get a dashboard showing all reported potholes, their locations, and priority levels based on upload time and severity. They can update the status after fixing potholes by uploading proof images and notifying the user who raised the complaint. This system improves road safety, ensures quicker pothole resolution, and encourages active public participation.[
 
-
+![WhatsApp Image 2025-08-19 at 18 53 59_6b206f55](https://github.com/user-attachments/assets/b4a660e5-2202-410c-83a5-5ac79d7ea617)
 
 ## Wire frame (Desktop)
 
 TODO(Jahnavi2057):
 Created detailed UI/UX wireframes to visualize the structure, flow, and interaction patterns of the application. Focused on translating requirements into intuitive layouts, ensuring usability, consistency, and alignment with brand guidelines. Designed user journeys and component placements to optimize navigation and overall user experience, setting a solid foundation for high-fidelity designs and development.
 This is the link for UI wireframes for desktop:
+
 https://www.figma.com/proto/w1FzbjrNSTQ3O8e54tFFGK/Untitled?node-id=0-1&t=nM43m5OfbkOkfLTd-1
 
 ## Test plan (Desktop)
