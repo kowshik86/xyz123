@@ -7,7 +7,10 @@ This project is a smart pothole detection and management system that connects co
 
 Municipal authorities get a dashboard showing all reported potholes, their locations, and priority levels based on upload time and severity. They can update the status after fixing potholes by uploading proof images and notifying the user who raised the complaint. This system improves road safety, ensures quicker pothole resolution, and encourages active public participation.[
 
-![WhatsApp Image 2025-08-19 at 18 53 59_6b206f55](https://github.com/user-attachments/assets/b4a660e5-2202-410c-83a5-5ac79d7ea617)
+![WhatsApp Image 2025-08-06 at 13 00 21_5af1656e](https://github.com/user-attachments/assets/0b0916af-5c54-4533-b300-8dc8bab32d35)
+![WhatsApp Image 2025-08-06 at 13 00 22_e27e59cb](https://github.com/user-attachments/assets/66f615c5-2d46-4ef3-bc1f-8fb380292ce5)
+![WhatsApp Image 2025-08-06 at 13 00 23_fd46843f](https://github.com/user-attachments/assets/e3af8bb9-5a63-4a22-b1a8-21c57ac64723)
+
 
 ## Wire frame (Desktop)
 
