@@ -11,7 +11,10 @@ Municipal authorities get a dashboard showing all reported potholes, their locat
 
 ## Wire frame (Desktop)
 
-TODO(Jahnavi2057): Fill this section based on your analysis.
+TODO(Jahnavi2057):
+Created detailed UI/UX wireframes to visualize the structure, flow, and interaction patterns of the application. Focused on translating requirements into intuitive layouts, ensuring usability, consistency, and alignment with brand guidelines. Designed user journeys and component placements to optimize navigation and overall user experience, setting a solid foundation for high-fidelity designs and development.
+This is the link for UI wireframes for desktop:
+https://www.figma.com/proto/w1FzbjrNSTQ3O8e54tFFGK/Untitled?node-id=0-1&t=nM43m5OfbkOkfLTd-1
 
 ## Test plan (Desktop)
 I worked on the entire PHD Test Cases file, carrying out a thorough end-to-end review of all 20 test cases to ensure they met the highest standards of accuracy, clarity, and consistency. My process began with a careful inspection of each record to confirm that every test case had a unique Test Case ID, a well-structured and descriptive summary, and a clearly defined expected result that aligns with the intended system behavior. I examined the dataset for any missing values, duplicate entries, or formatting irregularities and found none, confirming that the file maintains structural integrity throughout.
