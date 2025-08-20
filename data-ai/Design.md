@@ -38,6 +38,27 @@ Format: JPEG images in folder-based separation (no nested folders, no train/test
 TODO(ShashankVinnakota): Fill this section based on your analysis.
 
 ## Generic chatbots
+THE SAMPLE DATASET I USED IS:
+GENERIC CHATBOTS I USED ARE: CHATGPT,GEMINI,PERPLEXITY,META
+
+1.I ASKED CHATGPT TO DETECT THE POTHOLE:
+It could say whether the pothole is present or not but couldnot mark it properly as shown in the below image.
+<img width="1280" height="912" alt="image" src="https://github.com/user-attachments/assets/71e65e21-c5fb-4c43-ae4b-968cfe771e2c" />
+
+2.I ASKED GEMINI THE SAME THING:
+It couldnot even detect properly whether the image has pothole or not and when I ask to mark the pothole,
+it creates its own image with pothole and marked as shown.
+<img width="512" height="291" alt="image" src="https://github.com/user-attachments/assets/22c260a1-3320-4d6a-83a1-241882413a59" />
+
+3.I ASKED PERPLEXITY THE SAME THING:
+It identifies clearly and gave summary whether the pothole is present or not very properly but when i ask to mark potholes,the same thing it does it creates a new image with pothole and mark there and give that image as shown.
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/c9588ae6-7902-4fba-8ac5-7417a5f00c7f" />
+
+4.I ASKED META AI THE SAME THING:
+It could give the description whether the pothole is present or not but it couldnot mark the pothole present.It says "I'm a large language model, I don't have the capability to directly edit or mark the image. However, I can describe it to you."
+
+CONCLUSION:
+So this is my analysis and I can conclude that any generic chatbot couldnot properly mark the pothole but identified whether the pothole is present or not!
 
 
 TODO(architha-196): Fill this section based on your analysis.
