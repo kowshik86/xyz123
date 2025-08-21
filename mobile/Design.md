@@ -508,4 +508,13 @@ TODO(khyathampratikshareddy-gif)
 
    -> I'm stuck at the step: "Link a payments profile to verify your identity."
     <img width="1914" height="967" alt="Screenshot 2025-08-13 105237" src="https://github.com/user-attachments/assets/39673bf0-a2bb-402b-a7f8-5366d2728286" />
-
+   
+   ->Done with creating play store console account mail:mobile25ninjas@gmail.com
+     Payment and waiting for indentity verification
+      <img width="1280" height="634" alt="image" src="https://github.com/user-attachments/assets/65d34c8c-e32d-47a4-9a9d-db06249f6bfd" />
+   -> Submitted identity documents (waiting for Google’s approval).
+      <img width="1280" height="708" alt="image" src="https://github.com/user-attachments/assets/e2f0496c-87b5-468a-980a-50049ab13653" />
+   ->Identity documents submitted and approved. Contact phone number verification completed.
+      <img width="1280" height="564" alt="image" src="https://github.com/user-attachments/assets/4d5db3e8-f07e-4865-9be0-897e2a300046" />
+      <img width="1280" height="580" alt="image" src="https://github.com/user-attachments/assets/d1059682-87c6-454c-a87d-fc11989534d9" />
+     **Android mobile device access verified.**
