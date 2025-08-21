@@ -41,6 +41,9 @@ Here’s the concise summary:
 * **Cloud Storage (S3/Azure Blob):** Stores raw images for AI analysis
 * **MongoDB:** Stores pothole records, user info, repair status
 
+<img width="1360" height="977" alt="image" src="https://github.com/user-attachments/assets/d1a57c73-3ca8-467a-975f-53bea765ab74" />
+
+
 
 ## Database schema
 
