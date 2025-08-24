@@ -1,6 +1,6 @@
 # Scrum Notes
 
-## <Date>
+## Session Date : 13th August 2025
 
 ### Goutham Lingoju (gouthamlingoju)
 * Analyzed various prebuilt APIs suitable for the model and updated the summary in `design.md`
@@ -37,3 +37,63 @@
 * Issue: #2
 * Newly assigned task: Configure the pre-trained API (#40)
 * TL score (0-100): 
+
+
+## Session Date : 20th August 2025
+
+
+### Goutham Lingoju (gouthamlingoju)
+* Evaluate and summarise the results on sample dataset via manually labelling  
+* Issue: #32
+* Newly assigned task: Analyze and compute accuracy (precision, recall and other AI/ML evaluation params) from the Generic chatbot evaluation using the manually labeled data set.
+* Issue: #75   
+* TL score (0-100):
+
+### Pranavi Manthena (Pranavi1110)
+* Configure the pre-built APIs  
+* Issue: #33  
+* Newly assigned task: Document the API request/response  
+* Issue: #73  
+* TL score (0-100):
+
+### Karthik Gajavelly (karthikG0017)
+* Summarized privacy issues and mitigation strategies in `design.md`  
+* Issue: #23  
+* Implemented Python code to call prebuilt/pretrained pothole detection API (Roboflow)  
+* Issue: #37  
+* Newly assigned task: Analyze and compute accuracy (precision, recall, and other AI/ML evaluation parameters) for the pre-trained API using the manually labeled dataset  
+* Issue: #71  
+* TL score (0-100):  
+
+  
+
+### Architha Mahendra (architha-196)
+* Evaluate and summarise the results on sample dataset via manually labelling  
+* Issue: #32  
+* Newly assigned task: Document the prompts used for generic chatbot evaluation  
+* Issue: #70  
+* TL score (0-100):  
+
+### Shashank Vinnakota (ShashankVinnakota)
+* Collected dataset containing pothole and normal roads  
+* Issue: #12  
+* Implemented Python code to call prebuilt/pretrained pothole detection API (Roboflow)  
+* Issue: #41  
+* Newly assigned task: Analyze and compute accuracy (precision, recall, and other AI/ML evaluation parameters) for the pre-trained API using the manually labeled dataset  
+* Issue: #72  
+* TL score (0-100):
+
+
+
+### Raavi Havish (Raavi-Havish)
+* Analyzed and explored various algos of pre-trained APIs and updated in `design.md`  
+* Issue: #2  
+* Configured the pre-trained API in the Issue raised  
+* Issue: #40  
+* Newly assigned task: Document the API request/response  
+* Issue: #74  
+* TL score (0-100):
+
+
+
+
