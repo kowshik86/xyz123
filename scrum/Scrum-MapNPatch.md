@@ -57,8 +57,6 @@
 * TL score (0-100):
 
 ### Karthik Gajavelly (karthikG0017)
-* Summarized privacy issues and mitigation strategies in `design.md`  
-* Issue: #23  
 * Implemented Python code to call prebuilt/pretrained pothole detection API (Roboflow)  
 * Issue: #37  
 * Newly assigned task: Analyze and compute accuracy (precision, recall, and other AI/ML evaluation parameters) for the pre-trained API using the manually labeled dataset  
@@ -86,8 +84,6 @@
 
 
 ### Raavi Havish (Raavi-Havish)
-* Analyzed and explored various algos of pre-trained APIs and updated in `design.md`  
-* Issue: #2  
 * Configured the pre-trained API in the Issue raised  
 * Issue: #40  
 * Newly assigned task: Document the API request/response  
