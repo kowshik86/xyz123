@@ -80,5 +80,9 @@
 
 ### Nithya  
 
+* **Previous Task:** Worked on the ReportPothole screen UI and added GPS-based location fetching. Updated `app.json` to request Android location permissions.  
+* **Current Task:** Integrated reverse geocoding to display readable addresses instead of raw coordinates, tested the feature in Expo Go, and committed changes to the repository.  
+* TL score (0-100): 
+
 ### Hemanth
 
