@@ -45,3 +45,41 @@
 *  Got the app running in Expo Go.  
 * *Next task:* Answer queries on the API list raised by the Web & Cloud team to ensure smooth backend–mobile integration and alignment on data flow.  
 * TL score (0-100) : 100
+
+
+## 25-08-2025
+
+### Pratiksha
+
+* Successfully completed the setup of the Google Play Store developer account, including verifying access to an Android device and confirming the contact phone number.  
+* TL score (0-100) : 100
+
+### Bhavya  
+
+* **Previous Task:** Take the wireframe from the Product team and create placeholder pages as per the wireframe – Report Hole Page.  
+* **Current Task:** Added the map API and locations of pothole to the app with Charan and integrated it with sample data, checked out the code and successfully ran the dev setup.  
+* TL score (0-100): 100
+
+
+### Manish  
+
+* **Previous Task:** Created backend endpoint APIs and updated the [Design.md](https://github.com/vnr-ibt-july-2025/potholemapper/blob/main/mobile/Design.md) file, addressed comments on it, and successfully ran the dev setup.  
+* **Current Task:** Answered queries on the API list to the Web & Cloud team and working on authentication forms and validation.  
+* TL score (0-100): 100
+
+### Charan  
+
+* **Previous Task:** Chose tech stack and completed basic development setup using React Native, addressed comments on it, and successfully ran the dev setup. Implemented the Landing Page as part of placeholder pages.  
+* **Current Task:** Added the map API and locations of potholes to the app with Bhavya and integrated it with sample data, checked out the code and successfully ran the dev setup.  
+* TL score (0-100): 100
+
+### Kowshik  
+
+* **Previous Task:** Functional Requirements and Basic Components of the app. Got the app running in Expo Go.  
+* **Current Task:** Answered queries on the API list to the Web & Cloud team and working on authentication forms and validation.  
+* TL score (0-100): 100
+
+### Nithya  
+
+### Hemanth
+
