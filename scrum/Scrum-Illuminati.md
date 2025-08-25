@@ -1,53 +1,121 @@
 # Scrum Notes
 
-## <Date> 06/08/2025
+## <Date> 13/08/2025
 
-**Sai Ritesh** – Tech Stack & Basic Development Setup
-Chose the project’s technology stack.
-Set up the initial development environment for the team to start working.
+**Sai Ritesh**-Wireframes Implemented: Created placeholder pages based on Product team’s wireframes.
 
-TL score (0-100) :95
- 
-**Charmi Bai** – Database Schema & API Requirements
-Defined the basic database schema for MongoDB using Mongoose.
-User Schema – For storing user details, authentication info, and roles.
-Pothole Schema – For storing pothole reports, location, severity, and status.
-Listed required APIs for the Web & Cloud module
+Report Pothole Page:
 
-TL score (0-100) :95
+Clean form with fields (Location, Severity, Description, Photo upload).
 
-**Rasagna** – Database Choice & Basic DB Setup
-Selected the database for the project (MongoDB).
-Set up the basic MongoDB database instance for the team to use.
+Auto-filled report info (user, date).
+
+Navigation bar with role-aware options.
+
+Submit button to finalize reports.
+
+Pothole Detail & Dashboard Pages:
+
+Dashboard: summary cards (Reported, Under Repair, Completed), list views, and progress tracking placeholders.
+
+Pothole Detail: static layout showing location, severity, description, photos, status, and action buttons (Start Repair, Update Progress, Mark Complete).
+
+Consistent styling (severity color-coding, card-based design, responsive layout).
+
+TL score (0-100) :100
+
+**Charmi Bai**-API Review with Mobile Team: Found key differences in auth (cookies vs. tokens), image upload formats, location services, notifications (Web Push vs. FCM), and offline sync (Android-only).
+
+Wireframes: Placeholder pages created; added reusable components 
+            (Header, Navigation, Footer, PrivateRoute).
+
+Authentication: Implemented JWT-based login/register with bcrypt and secure route protection.
+
+Improvements: Modular components + Tailwind responsive design.
+
+Next: Standardize API formats, finalize offline sync & notifications, continue wireframe-based page builds.
+
+ TL score (0-100) :100
+
+**Rasagna**-Wireframe Implementation – Profile Page
+
+Created placeholder Profile page for municipality users.
+
+Displays key details: Name, Email, Role, Phone, Department, Account Status, Membership Date.
+
+Added Edit Profile option for updating details.
+
+Integrated top navigation bar (Report Pothole, Dashboard, Map View, Logout).
+
+Profile section highlights user’s contributions:
+
+Submitted reports.
+
+Progress on ongoing fixes.
+
+Achievements/badges earned.
+
+Layout maintains consistency with existing pages (card-based, responsive, severity/status color coding where needed).
+
+TL score (0-100) :100
+
+**Thanmayee**-Wireframe Implementation – Municipality Dashboard Page
+
+Built placeholder Municipality Dashboard for staff to track/manage potholes.
+
+Header/Nav bar: App title, user role (municipality), and links (Report Pothole, Dashboard, Map View, Profile, Logout).
+
+Summary Cards: Counts for Reported, Under Repair, Completed.
+
+Reported Potholes List: Card layout with location, date, reporter, severity (High/Medium/Low), and actions (View Details, Start Repair).
+
+Responsive design with mock/static data to align with wireframe.
+
+Routing/navigation connected with other placeholder pages.
 
 TL score (0-100) :90
 
-**Thanmayee** – Security & Authentication Design
-Documented the security and authentication aspects for the system.
-Designed the role-based authentication (using JWT).
-Addressed data protection and API security measures.
+**Pooja Sree**-Wireframe Implementation – Home Page
 
-TL score (0-100) :90 <leave this empty for the TL-self>
+Created placeholder Home Page for Pothole Mapper application.
 
-## <Date> 13/08/2025
+Header/Nav bar: App title with options for Report Pothole, Dashboard, Map View, Profile, Logout.
 
-**Sai Ritesh**-
- TL score (0-100) :
+Quick Summary Section: Displays counts of potholes (Reported, Under Repair, Completed).
 
-**Charmi Bai**-
- TL score (0-100) :
+Call-to-Action: Encourages users to report new potholes.
 
-**Rasagna**-
-TL score (0-100) :
+Sign-In Option: Provides access to detailed tracking, reporting, and management features.
 
-**Thanmayee**-
-TL score (0-100) :
+Clean, simple interface designed to focus on road safety and efficient pothole management.
 
-**Pooja Sree**-
-TL score (0-100) :
+TL score (0-100) :90
 
 **Nishanth Roy**-
-TL score (0-100) :
+Wireframe Implementation – Login & Signup Page
+
+Built authentication UI with React + Tailwind CSS.
+
+Sign In Form:
+
+Inputs for Email + Password.
+
+“Sign In” button.
+
+Link to Sign Up for new users.
+
+Sign Up Form:
+
+Inputs for Full Name, Email, Password, Confirm Password.
+
+“Create Commuter Account” button.
+
+Info note explaining Commuter vs Municipality account rules.
+
+Link to Sign In for existing users.
+
+Clean, responsive placeholder design matching Product team’s wireframe.
+TL score (0-100) :90
 
 * <updates on currently assigned tasks>
 * <url to any pull requests>
