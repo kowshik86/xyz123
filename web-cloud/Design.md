@@ -7,6 +7,27 @@ This project consists of a full-stack web application for mapping potholes. The 
 ## Tech stack Dev setup
 
 TODO(sairiteshdomakuntla): Fill this section based on your analysis.
+Frontend
+
+React.js + Tailwind CSS (UI)
+
+React Router (navigation)
+
+Axios (API calls)
+
+Context API (state management)
+
+Backend
+
+Node.js + Express.js (API server)
+
+MongoDB + Mongoose (database)
+
+JWT + bcrypt (authentication)
+
+Cloud Storage (AWS/GCP) (file uploads)
+
+REST APIs (for web + mobile)
 
 ## DB Dev setup
 
