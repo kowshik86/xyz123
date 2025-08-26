@@ -82,7 +82,11 @@
 
 * **Previous Task:** Worked on the ReportPothole screen UI and added GPS-based location fetching. Updated `app.json` to request Android location permissions.  
 * **Current Task:** Integrated reverse geocoding to display readable addresses instead of raw coordinates, tested the feature in Expo Go, and committed changes to the repository.  
-* TL score (0-100): 
+* TL score (0-100): 100
 
-### Hemanth
+### Hemanth  
+
+* **Previous Task:** Completed the task of identifying and documenting the device APIs needed for the mobile application, reviewed app requirements, listed necessary native APIs (camera, GPS, storage, etc.), validated their feasibility for integration, and got the app running in Expo Go.  
+* **Current Task:** Created code mocks for the identified device APIs.  
+* TL score (0-100): 90
 
