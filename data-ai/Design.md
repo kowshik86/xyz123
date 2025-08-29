@@ -96,6 +96,53 @@ So this is my analysis and I can conclude that any generic chatbot couldnot prop
 
 TODO(architha-196): Fill this section based on your analysis.
 
+## Generic Chatbot Performance Analysis for Pothole Detection
+
+## Executive Summary
+
+The evaluation of four chatbots for pothole detection is complete. **Gemini and Perplexity are the top performers** with identical, high accuracy. Copilot shows moderate performance but is prone to false positives, while ChatGPT's performance was the lowest and is not recommended for this task.
+
+---
+
+## Performance Metrics Overview
+
+A comparative analysis was conducted using a manually labeled dataset of 25 samples. The key performance metrics are summarized below.
+
+| Chatbot | Accuracy | Precision | Recall | True Positives | True Negatives | False Positives | False Negatives |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🥇 **Gemini** | **88.0%** | **84.6%** | **91.7%** | 11 | 11 | 2 | 1 |
+| 🥇 **Perplexity**| **88.0%** | **84.6%** | **91.7%** | 11 | 11 | 2 | 1 |
+| 🥈 **Copilot** | 60.0% | 56.3% | 75.0% | 9 | 6 | 7 | 3 |
+| 🥉 **ChatGPT** | 56.0% | 54.5% | 50.0% | 6 | 8 | 5 | 6 |
+
+
+
+---
+
+## Key Takeaways
+
+### 🥇 Top Tier: Gemini & Perplexity
+- Both models achieved an outstanding **91.7% recall**, meaning they successfully identified almost all of the actual potholes.
+- Their high **precision (84.6%)** and **accuracy (88%)** show they are highly reliable and do not frequently generate false alarms.
+- These models are balanced and effective for this specific detection task.
+
+### 🥈 Mid Tier: Copilot
+- Copilot has a decent **recall of 75%**, successfully identifying 9 out of 12 potholes.
+- However, its **precision is low (56.3%)** due to a high number of **false positives (7)**. This indicates the model often identifies potholes where none exist.
+
+### 🥉 Low Tier: ChatGPT
+- ChatGPT's performance was inadequate across all metrics.
+- The most critical issue is its **recall of only 50%**, meaning it **failed to detect half of the real potholes**.
+- Its low precision and overall accuracy make it unsuitable for this use case.
+
+---
+
+## Conclusion & Recommendation
+
+Based on this analysis, the recommendation is to proceed with either **Gemini or Perplexity** for the pothole detection task. Both have demonstrated superior and reliable performance. Copilot can be considered a backup but with the caveat of a high false positive rate. ChatGPT should not be used.
+
+
+
 ## Pre-built APIs
 
 ## 🚧 Recommended APIs for Pothole Detection Prototype
