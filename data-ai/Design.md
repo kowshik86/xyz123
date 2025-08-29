@@ -66,7 +66,7 @@ So this is my analysis and I can conclude that any generic chatbot couldnot prop
 **WEEK-2**
 | S.No | Image | Pothole Found | Number of Potholes |
 |------|-------|---------------|---------------------|
-| 1 | <img src="Potholes%20final%20dataset/1.jpg" width="180"/> | Yes | 2 |
+| 1 | <img src="Potholes%20final%20dataset/1.jpg" width="180"/> | No | 0 |
 | 2 | <img src="Potholes%20final%20dataset/2.jpg" width="180"/> | Yes  | 1 |
 | 3 | <img src="Potholes%20final%20dataset/3.jpg" width="180"/> | No | 0 |
 | 4 | <img src="Potholes%20final%20dataset/4.jpg" width="180"/> | No | 0 |
@@ -89,8 +89,8 @@ So this is my analysis and I can conclude that any generic chatbot couldnot prop
 | 21 | <img src="Potholes%20final%20dataset/21.jpg" width="180"/> | Yes | 1 |
 | 22 | <img src="Potholes%20final%20dataset/22.jpg" width="180"/> | Yes | 3 |
 | 23 | <img src="Potholes%20final%20dataset/23.jpg" width="180"/> | No | 0 |
-| 24 | <img src="Potholes%20final%20dataset/24.jpg" width="180"/> | Yes | 3 |
-| 25 | <img src="Potholes%20final%20dataset/25.jpg" width="180"/> | Yes | 2 |
+| 24 | <img src="Potholes%20final%20dataset/24.jpg" width="180"/> | No | 0 |
+| 25 | <img src="Potholes%20final%20dataset/25.jpg" width="180"/> | No | 0 |
 
 
 
