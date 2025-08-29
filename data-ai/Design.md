@@ -38,7 +38,7 @@ Format: JPEG images in folder-based separation (no nested folders, no train/test
 TODO(ShashankVinnakota): Fill this section based on your analysis.
 
 ## Generic chatbots
-THE SAMPLE DATASET I USED IS:https://github.com/vnr-ibt-july-2025/potholemapper/tree/main/data-ai/POTHOLE%20DATASET
+THE SAMPLE DATASET I USED IS:data-ai/Potholes final dataset
 
 GENERIC CHATBOTS I USED ARE: CHATGPT,GEMINI,PERPLEXITY,META
 
