@@ -64,35 +64,33 @@ So this is my analysis and I can conclude that any generic chatbot couldnot prop
 **ISSUE ID: #32**
 
 **WEEK-2**
-
 | S.No | Image | Pothole Found | Number of Potholes |
 |------|-------|---------------|---------------------|
-| 1 | ![](Potholes%20final%20dataset/1.jpg) | Yes | 2 |
-| 2 | ![](Potholes%20final%20dataset/2.jpg) | Yes  | 1 |
-| 3 | ![](Potholes%20final%20dataset/3.jpg) |  NO | 0 |
-| 4 | ![](Potholes%20final%20dataset/4.jpg) | NO | 0 |
-| 5 | ![](Potholes%20final%20dataset/5.jpg) | No  | 0 |
-| 6 | ![](Potholes%20final%20dataset/6.jpg) | NO | 0 |
-| 7 | ![](Potholes%20final%20dataset/7.jpg) | NO | 0 |
-| 8 | ![](Potholes%20final%20dataset/8.jpg) | No  | 0 |
-| 9 | ![](Potholes%20final%20dataset/9.jpg) | Yes | 1 |
-| 10 | ![](Potholes%20final%20dataset/10.jpg) | NO | 0 |
-| 11 | ![](Potholes%20final%20dataset/11.jpg) | No  | 0 |
-| 12 | ![](Potholes%20final%20dataset/12.jpg) | Yes | 2 |
-| 13 | ![](Potholes%20final%20dataset/13.jpg) | Yes | 1 |
-| 14 | ![](Potholes%20final%20dataset/14.jpg) | Yes  | 1 |
-| 15 | ![](Potholes%20final%20dataset/15.jpg) | Yes | 2 |
-| 16 | ![](Potholes%20final%20dataset/16.jpg) | NO | 0 |
-| 17 | ![](Potholes%20final%20dataset/17.jpg) | Yes  | 1 |
-| 18 | ![](Potholes%20final%20dataset/18.jpg) | Yes | 1 |
-| 19 | ![](Potholes%20final%20dataset/19.jpg) | Yes | 2 |
-| 20 | ![](Potholes%20final%20dataset/20.jpg) | Yes  | 2 |
-| 21 | ![](Potholes%20final%20dataset/21.jpg) | Yes | 1 |
-| 22 | ![](Potholes%20final%20dataset/22.jpg) | Yes | 3 |
-| 23 | ![](Potholes%20final%20dataset/23.jpg) | No  | 0 |
-| 24 | ![](Potholes%20final%20dataset/24.jpg) | Yes | 3 |
-| 25 | ![](Potholes%20final%20dataset/25.jpg) | Yes | 2 |
-
+| 1 | <img src="Potholes%20final%20dataset/1.jpg" width="180"/> | Yes | 2 |
+| 2 | <img src="Potholes%20final%20dataset/2.jpg" width="180"/> | Yes  | 1 |
+| 3 | <img src="Potholes%20final%20dataset/3.jpg" width="180"/> | No | 0 |
+| 4 | <img src="Potholes%20final%20dataset/4.jpg" width="180"/> | No | 0 |
+| 5 | <img src="Potholes%20final%20dataset/5.jpg" width="180"/> | No | 0 |
+| 6 | <img src="Potholes%20final%20dataset/6.jpg" width="180"/> | No | 0 |
+| 7 | <img src="Potholes%20final%20dataset/7.jpg" width="180"/> | No | 0 |
+| 8 | <img src="Potholes%20final%20dataset/8.jpg" width="180"/> | No | 0 |
+| 9 | <img src="Potholes%20final%20dataset/9.jpg" width="180"/> | Yes | 1 |
+| 10 | <img src="Potholes%20final%20dataset/10.jpg" width="180"/> | No | 0 |
+| 11 | <img src="Potholes%20final%20dataset/11.jpg" width="180"/> | No | 0 |
+| 12 | <img src="Potholes%20final%20dataset/12.jpg" width="180"/> | Yes | 2 |
+| 13 | <img src="Potholes%20final%20dataset/13.jpg" width="180"/> | Yes | 1 |
+| 14 | <img src="Potholes%20final%20dataset/14.jpg" width="180"/> | Yes | 1 |
+| 15 | <img src="Potholes%20final%20dataset/15.jpg" width="180"/> | Yes | 2 |
+| 16 | <img src="Potholes%20final%20dataset/16.jpg" width="180"/> | No | 0 |
+| 17 | <img src="Potholes%20final%20dataset/17.jpg" width="180"/> | Yes | 1 |
+| 18 | <img src="Potholes%20final%20dataset/18.jpg" width="180"/> | Yes | 1 |
+| 19 | <img src="Potholes%20final%20dataset/19.jpg" width="180"/> | Yes | 2 |
+| 20 | <img src="Potholes%20final%20dataset/20.jpg" width="180"/> | Yes | 2 |
+| 21 | <img src="Potholes%20final%20dataset/21.jpg" width="180"/> | Yes | 1 |
+| 22 | <img src="Potholes%20final%20dataset/22.jpg" width="180"/> | Yes | 3 |
+| 23 | <img src="Potholes%20final%20dataset/23.jpg" width="180"/> | No | 0 |
+| 24 | <img src="Potholes%20final%20dataset/24.jpg" width="180"/> | Yes | 3 |
+| 25 | <img src="Potholes%20final%20dataset/25.jpg" width="180"/> | Yes | 2 |
 
 
 
