@@ -4,15 +4,12 @@
 
 TODO(Pranavi1110): Fill this section based on your analysis.
 
-For this project, pothole data will be collected from multiple sources to ensure variety and robustness for AI model training. The primary dataset used is the Pothole Detection Dataset – by Atulyakumar98 from Kaggle, which contains ~300 labeled road images in two categories:
-potholes – images with visible potholes
-normal – images without potholes
-
 **Primary Data Source**
-Dataset Name: Pothole Detection Dataset – by Atulyakumar98
-Source: https://www.kaggle.com/datasets/atulyakumar98/pothole-detection-dataset
-Type: Binary Image Classification (Computer Vision)
-Format: JPEG images in folder-based separation (no nested folders, no train/test split provided)
+
+Dataset Name: Custom Pothole Detection Dataset (Captured by Project Team)
+Source: Images collected manually using smartphones/dashcams across different road locations.
+Type: Binary Image Classification (Computer Vision – Potholes vs Normal Roads)
+Format: JPEG/PNG images with associated GPS metadata (location tags embedded during capture).
 
 **Additional Data Collection Strategies**
 •Crowdsourcing: Mobile app feature to allow citizens to upload pothole images along with GPS coordinates.
@@ -26,12 +23,6 @@ Format: JPEG images in folder-based separation (no nested folders, no train/test
 •Different lighting conditions, angles, and road textures.
 •Absence of metadata (time, location, severity).
 •Potential mislabeling in public datasets.
-
-**Preprocessing Requirements**
-•Resize images to a consistent resolution (e.g., 224×224 px).
-•Normalize pixel values for uniform input.
-•Apply data augmentation (rotation, flips, brightness adjustment) to improve generalization.
-•Split dataset into train/validation/test sets while keeping class balance.
 
 ## Sample dataset
 
