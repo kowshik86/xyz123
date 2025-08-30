@@ -1,105 +1,195 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  Dimensions,
-  Alert,
-} from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import axios from "axios";
+import React, { useState, ChangeEvent, FormEvent } from "react";
 import { useRouter } from "expo-router";
+import bcrypt from "bcryptjs";
 
-export default function Login() {
+interface FormData {
+  name: string;
+  email: string;
+  password: string;
+}
+
+const Login: React.FC = () => {
   const router = useRouter();
-  const screenWidth = Dimensions.get("window").width;
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [isSignup, setIsSignup] = useState(false);
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    password: "",
+  });
+  const [message, setMessage] = useState("");
 
-  const handleLogin = () => {
-    if (!email || !password) {
-      Alert.alert("Error", "Please enter email and password");
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const validatePassword = (password: string) => {
+    const regex = /^(?=.*[0-9]).{6,}$/;
+    return regex.test(password);
+  };
+
+  // Signup handler
+  const handleSignup = async (e: FormEvent) => {
+    e.preventDefault();
+
+    if (!validatePassword(formData.password)) {
+      setMessage("Password must be at least 6 characters and include a number.");
       return;
     }
-    Alert.alert("Success", "Logged in!");
-    router.push("/LandingPage");
+
+    try {
+      // check if email already exists
+      const res = await axios.get(
+        `http://localhost:5000/users?email=${formData.email}`
+      );
+      if (res.data.length > 0) {
+        setMessage("Email already registered. Please login.");
+        return;
+      }
+
+      // hash the password before saving
+      const hashedPassword = await bcrypt.hash(formData.password, 10);
+
+      // save user with hashed password
+      await axios.post("http://localhost:5000/users", {
+        ...formData,
+        password: hashedPassword,
+      });
+
+      setMessage("Signup successful! You can now login.");
+      setIsSignup(false);
+    } catch (err) {
+      setMessage("Error during signup.");
+    }
+  };
+
+  // Login handler
+  const handleLogin = async (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      const res = await axios.get(
+        `http://localhost:5000/users?email=${formData.email}`
+      );
+
+      if (res.data.length > 0) {
+        const user = res.data[0];
+
+        // compare entered password with stored hashed password
+        const isMatch = await bcrypt.compare(formData.password, user.password);
+
+        if (isMatch) {
+          setMessage(`Welcome back, ${user.name}!`);
+          localStorage.setItem("user", JSON.stringify(user));
+          setTimeout(() => {
+            router.replace("/");
+          }, 1000);
+        } else {
+          setMessage("Invalid email or password.");
+        }
+      } else {
+        setMessage("Invalid email or password.");
+      }
+    } catch (err) {
+      setMessage("Error during login.");
+    }
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      className="flex-1"
-    >
-      <LinearGradient
-        colors={["#111827", "#1F2937", "#000000"]}
-        className="flex-1 justify-center items-center px-4"
-      >
-        <ScrollView
-          contentContainerStyle={{
-            flexGrow: 1,
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-          showsVerticalScrollIndicator={false}
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-xl shadow-lg">
+        <div>
+          <h2 className="mt-4 text-center text-3xl font-extrabold text-gray-900">
+            {isSignup ? "Create your account" : "Welcome back"}
+          </h2>
+          <p className="mt-2 text-center text-sm text-gray-600">
+            {isSignup ? "Sign up to get started" : "Sign in to your account"}
+          </p>
+        </div>
+
+        <form
+          className="mt-8 space-y-6"
+          onSubmit={isSignup ? handleSignup : handleLogin}
         >
-          {/* Title */}
-          <Text className="text-3xl font-bold text-white mb-8 text-center">
-            Login
-          </Text>
+          <div className="rounded-md space-y-4">
+            {isSignup && (
+              <div>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  className="appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Full Name"
+                  onChange={handleChange}
+                />
+              </div>
+            )}
 
-          {/* Glassy Login Card */}
-          <View
-            style={{ width: screenWidth * 0.9 }}
-            className="bg-white/10 rounded-2xl p-6 shadow-2xl border border-white/20 backdrop-blur-xl"
-          >
-            {/* Email */}
-            <Text className="text-white mb-2 text-sm font-medium">Email</Text>
-            <TextInput
-              value={email}
-              onChangeText={setEmail}
-              placeholder="Enter your email"
-              placeholderTextColor="#d1d5db"
-              className="bg-white/20 text-white px-4 py-3 rounded-xl mb-4 border border-white/20"
-            />
+            <div>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="Email address"
+                onChange={handleChange}
+              />
+            </div>
 
-            {/* Password */}
-            <Text className="text-white mb-2 text-sm font-medium">Password</Text>
-            <TextInput
-              value={password}
-              onChangeText={setPassword}
-              placeholder="Enter your password"
-              placeholderTextColor="#d1d5db"
-              secureTextEntry
-              className="bg-white/20 text-white px-4 py-3 rounded-xl mb-6 border border-white/20"
-            />
+            <div>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="Password"
+                onChange={handleChange}
+              />
+            </div>
+          </div>
 
-            {/* Login Button */}
-            <TouchableOpacity
-              className="py-4 rounded-xl shadow-lg"
-              style={{ backgroundColor: "#FACC15" }}
-              onPress={handleLogin}
+          {message && (
+            <div
+              className={`text-sm text-center p-2 rounded ${
+                message.includes("successful") || message.includes("Welcome")
+                  ? "bg-green-100 text-green-700"
+                  : "bg-red-100 text-red-700"
+              }`}
             >
-              <Text className="text-center text-black font-bold text-lg">
-                Login
-              </Text>
-            </TouchableOpacity>
-          </View>
+              {message}
+            </div>
+          )}
 
-          {/* Footer */}
-          <Text className="text-gray-300 mt-6 text-sm text-center">
-            Don’t have an account?{" "}
-            <Text
-              className="text-yellow-400 font-semibold"
-              onPress={() => router.push("/Signup")}
+          <div>
+            <button
+              type="submit"
+              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
             >
-              Sign Up
-            </Text>
-          </Text>
-        </ScrollView>
-      </LinearGradient>
-    </KeyboardAvoidingView>
+              {isSignup ? "Sign up" : "Sign in"}
+            </button>
+          </div>
+        </form>
+
+        <div className="text-sm text-center">
+          <p className="text-gray-600">
+            {isSignup ? "Already have an account?" : "Don't have an account?"}{" "}
+            <button
+              onClick={() => setIsSignup(!isSignup)}
+              className="font-medium text-blue-600 hover:text-blue-500"
+            >
+              {isSignup ? "Sign in" : "Sign up"}
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
   );
-}
+};
+
+export default Login;
+
