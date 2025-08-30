@@ -1,42 +1,89 @@
 # Scrum Notes
 
-## 24/08/2025
+## Session Date : 13th August 2025
 
-***Kavya Sahithi***
-*Presented UX Wire frames and Problem statement .
+### Kavya Sahithi (Kavyasahithi006)
+*Worked on brainstorming ideas for the smart pothole detection and management system and created the storyboard. This included mapping out user interactions for commuters (uploading images/videos with location and description) and municipal authorities (dashboard view, prioritization, and proof-based updates).(#15)
 *No pull requests as of now.
-*Newly assigned task: Run and test local setup (mobile).
-* TL score (0-100) : <leave this empty for the TL-self>
+*Newly assigned task: Preparing and presenting the problem statement and UX wireframes(#42)
+* TL score (0-100) : 100
 
-**Yoshith**
-*Answered queries on the Wireframe from the Web & Cloud and Mobile teams
+### Yoshith (Yoshith-9030)
+*He created the mobile test plan for the Pothole Detection (PHD) application with 20 well-defined functional test cases covering core user journeys, including app permissions (camera, location), media capture and upload, AI-based pothole detection, report submission, status tracking, and navigation. All cases have clear expected outcomes, ensuring traceability and repeatability. Test descriptions are concise and action-oriented, enabling efficient execution. In addition to comprehensive positive scenario coverage, He also incorporated negative tests (e.g., permission denial, invalid file formats, no internet connectivity), performance tests (e.g., large file uploads, high report volume), and security validations (e.g., GPS spoofing prevention, data privacy checks) to further strengthen the reliability, resilience, and security of the mobile application.(#)16
 *No pull requests as of now.
-*Newly assigned task: Run and test local setup (mobile).
-* TL score (0-100) : <leave this empty for the TL-self>
+*Newly assigned task: Answer queries on the Wireframe from the Web & Cloud and Mobile teams.(#50)
+* TL score (0-100) : 100
 
-**Ramsai**
-*Answered queries on the Wireframe from the Web & Cloud and Mobile teams
-*Newly assigned task:Creating and analyzing survey .
-* TL score (0-100) : <leave this empty for the TL-self>
-
-**Ritheesh**
-*Answered queries on the Wireframe from the Web & Cloud and Mobile teams.
-*Newly assigned task: Create Backlog Excel sheet .
-* TL score (0-100) : <leave this empty for the TL-self>
-
-**Amogh**
-*Presenting UX Wireframes and Solution 
-*Newly assigned task: Create Backlog Excel sheet.
-* TL score (0-100) : <leave this empty for the TL-self>
-
-**Anudeep**
-*Preparing and Presenting UX Wireframes (Mobile)
+### RamSai (a-ramsai)
+*He conducted a comprehensive review of the entire PHD (Desktop) Test Cases file, covering all 20 entries to ensure accuracy, clarity, and consistency. Each test case was checked for a unique ID, a clear and descriptive summary, and a well-defined expected result aligned with system requirements. He verified that there were no missing values, duplicates, or formatting issues, confirming the file’s structural integrity. His analysis also evaluated the quality and readiness of the test cases for real-world execution, ensuring descriptions were unambiguous and expected outcomes measurable. The dataset is clean, well-organized, and ready for immediate use in testing, reporting, and documentation, supporting effective quality assurance processes.(#17)
 *No pull requests as of now.
-*Newly assigned task: Creating and analyzing survey.
-* TL score (0-100) : <leave this empty for the TL-self>
+*Newly assigned task: Answer queries on the Wireframea from the Web & Cloud and Mobile teams.(#48)
+* TL score (0-100) :100
 
-**Jahnavi**
-*Preparing and Presenting UX Wireframes (Desktop)
+### Ritheesh (ritheeshreddy05)
+*Researched civic issue reporting apps and smart city initiatives such as FixMyStreet, SeeClickFix, GHMC App, and BBMP Sahaaya. Focused on understanding their approaches to issue escalation, integration with local authorities, and encouraging public participation. The findings will help in designing effective backend workflows and reporting features for our system.(#14)
 *No pull requests as of now.
-*Newly assigned task: Run and test local setup (Website).
-* TL score (0-100) : <leave this empty for the TL-self>
+*Newly assigned task: Answer queries on the Wireframe from the Web & Cloud and Mobile teams.(#47)
+* TL score (0-100) : 100
+
+### Amogh (amogh-vnr)
+*Researched India’s pothole detection market, covering private players like RoadBounce (Pothole Guard), government apps such as Pothole QuickFix, Road Mitra, Meri Sadak, and crowdsourced platforms like FixMyStreet. Identified gaps in current solutions and proposed PotHoleMapper as a complete solution with GPS heatmaps, AI-powered live video detection, and real-time warnings.(#20)
+*No pull requests as of now.
+*Newly assigned task: Presenting the wireframes.(#97)
+* TL score (0-100) : 100
+
+
+### Anudeep (AnudeepReddyVeerati)
+*Created mobile UI wireframes for the project using Figma, focusing on a clean and user-friendly interface. View wireframes here.(#21)
+*No pull requests as of now.
+*Newly assigned task: Presenting the wireframes.(#46)
+* TL score (0-100) : 100
+
+### Jahnavi (Jahnavi2057)
+*Worked on creating mobile UI wireframes for our project using Figma, emphasizing intuitive navigation and seamless user experience. View wireframes here.(#18)
+*No pull requests as of now.
+*Newly assigned task: Presenting the wireframes.(#45)
+* TL score (0-100) :100
+
+
+
+## Session Date : 20th August 2025
+
+### Kavya Sahithi (Kavyasahithi006)
+*Presented UX Wire frames and Problem statement .(#42)
+*No pull requests as of now.
+*Newly assigned task: Run and test local setup (mobile).(#80)
+* TL score (0-100) : 100
+
+### Yoshith (Yoshith-9030)
+*Answered queries on the Wireframe from the Web & Cloud and Mobile teams(#50)
+*No pull requests as of now.
+*Newly assigned task: Run and test local setup (mobile).(#82)
+* TL score (0-100) : 90
+
+### RamSai (a-ramsai)
+*Answered queries on the Wireframe from the Web & Cloud and Mobile teams(#48)
+*Newly assigned task:Creating and analyzing survey .(#77)
+* TL score (0-100) : 90
+
+### Ritheesh (ritheeshreddy05)
+*Answered queries on the Wireframe from the Web & Cloud and Mobile teams.(#47)
+*Newly assigned task: Create Backlog Excel sheet .(#81)
+* TL score (0-100) : 90
+
+### Amogh (amogh-vnr)
+*Presenting UX Wireframes and Solution (#97)
+*Newly assigned task: Create Backlog Excel sheet.(#)
+* TL score (0-100) : 85
+
+### Anudeep (AnudeepReddyVeerati)
+*Preparing and Presenting UX Wireframes (Mobile)(#46)
+*No pull requests as of now.
+*Newly assigned task: Creating and analyzing survey.(#76)
+* TL score (0-100) : 100
+
+### Jahnavi (Jahnavi2057)
+*Preparing and Presenting UX Wireframes (Desktop)(#45)
+*No pull requests as of now.
+*Newly assigned task: Run and test local setup (Website).(#83)
+* TL score (0-100) : 100
