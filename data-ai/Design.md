@@ -162,6 +162,12 @@ Clarifai API – utilizes CNNs and custom embedding models for visual search, de
 
 These APIs implement deep learning architectures such as CNNs, R-CNN variants, and transformer-based vision models to analyze images. The process generally involves feature extraction, object localization, and classification to provide insights from visual data. The analysis ensures accurate detection, categorization, and description of visual elements for integration into applications.
 
+## Pre-built api to be used
+Roboflow is being used, we have chosen it based on the fact that it has large dataset on potholes and the pre-trained model is giving good results.
+
+## Giving the api to web-cloud team
+Configured the roboflow and updated the web and cloud team.
+
 ## Privacy
 
 The PotHoleMapper system handles sensitive data such as GPS location, road videos, and usage metadata.  
