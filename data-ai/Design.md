@@ -27,7 +27,33 @@ Format: JPEG/PNG images with associated GPS metadata (location tags embedded dur
 ## Sample dataset
 
 TODO(ShashankVinnakota): Fill this section based on your analysis.
+## Dataset Collection
 
+Collected dataset of 25 images with geo - location
+
+## Py code to call the prebuilt/pretrained AI API - Data & AI
+
+Work Done
+Integrated Roboflow Inference API using InferenceHTTPClient.
+Loaded a sample road image from images/.
+Sent the image to a pretrained pothole detection model (pothole-detection-bqu6s-dwjbo/1).
+Parsed API predictions (class, confidence, bounding box).
+Drew bounding boxes + labels on the image using OpenCV.
+Saved the annotated output in a results/ folder with a unique timestamp.
+
+## Analyze and compute accuracy (precision, recall and other AI/ML evaluation params) from using the pre-trained APIs evaluation using the manually labeled data set.
+
+This section documents the evaluation of the pothole detection model's performance on a sample dataset of 25 images. The evaluation was conducted by comparing the predictions from a pre-trained Roboflow model against a manually verified ground truth for each image
+
+True Positives (TP): 8
+False Positives (FP): 2
+False Negatives (FN): 4
+True Negatives (TN): 11
+
+--- Final Metrics ---
+Accuracy:  0.76
+Precision: 0.80
+Recall:    0.67
 ## Generic chatbots
 THE SAMPLE DATASET I USED IS:https://github.com/vnr-ibt-july-2025/potholemapper/tree/main/data-ai/Potholes%20final%20dataset
 
