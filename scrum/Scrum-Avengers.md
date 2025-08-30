@@ -90,3 +90,45 @@
 * **Current Task:** Created code mocks for the identified device APIs.  
 * TL score (0-100): 90
 
+## 30-08-2025
+
+### Pratiksha
+
+*  **Previous Task:**
+*  **Current Task:**
+* TL score (0-100) : 
+
+### Bhavya  
+
+* **Previous Task:**  
+* **Current Task:**  
+* TL score (0-100): 
+
+
+### Manish  
+
+* **Previous Task:**
+* **Current Task:**
+* TL score (0-100): 
+
+### Charan  
+
+* **Previous Task:** 
+* **Current Task:**
+  
+### Kowshik  
+
+* **Previous Task:** 
+* **Current Task:** 
+* TL score (0-100): 
+
+### Nithya  
+
+* **Previous Task:**
+* **Current Task:** 
+* TL score (0-100): 
+
+### Hemanth  
+
+
+
