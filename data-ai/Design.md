@@ -1,4 +1,4 @@
-# Design - Data & AI for Crowd Monitor
+# Design - Data & AI for Pothole detection
 
 ## Data Collection
 
