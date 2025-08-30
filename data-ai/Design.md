@@ -109,6 +109,7 @@ A comparative analysis was conducted using a manually labeled dataset of 25 samp
 
 
 ---
+[Total Metrics](https://docs.google.com/spreadsheets/d/1_JlfQ6gHS65C_Jl_q98kOKG3r-65FTVPf1XHzSsUf5I/edit?usp=sharing) can be found here.
 
 ## Key Takeaways
 
