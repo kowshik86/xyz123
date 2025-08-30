@@ -27,22 +27,22 @@
 * TL score (0-100) : 100
 
 ### Amogh (amogh-vnr)
-*Researched India’s pothole detection market, covering private players like RoadBounce (Pothole Guard), government apps such as Pothole QuickFix, Road Mitra, Meri Sadak, and crowdsourced platforms like FixMyStreet. Identified gaps in current solutions and proposed PotHoleMapper as a complete solution with GPS heatmaps, AI-powered live video detection, and real-time warnings.(#20)
-*No pull requests as of now.
-*Newly assigned task: Presenting the wireframes.(#97)
+* Researched India’s pothole detection market, covering private players like RoadBounce (Pothole Guard), government apps such as Pothole QuickFix, Road Mitra, Meri Sadak, and crowdsourced platforms like FixMyStreet. Identified gaps in current solutions and proposed PotHoleMapper as a complete solution with GPS heatmaps, AI-powered live video detection, and real-time warnings.(#20)
+* No pull requests as of now.
+* Newly assigned task: Presenting the wireframes.(#97)
 * TL score (0-100) : 100
 
 
 ### Anudeep (AnudeepReddyVeerati)
-*Created mobile UI wireframes for the project using Figma, focusing on a clean and user-friendly interface. View wireframes here.(#21)
-*No pull requests as of now.
-*Newly assigned task: Presenting the wireframes.(#46)
+* Created mobile UI wireframes for the project using Figma, focusing on a clean and user-friendly interface. View wireframes here.(#21)
+* No pull requests as of now.
+* Newly assigned task: Presenting the wireframes.(#46)
 * TL score (0-100) : 100
 
 ### Jahnavi (Jahnavi2057)
-*Worked on creating mobile UI wireframes for our project using Figma, emphasizing intuitive navigation and seamless user experience. View wireframes here.(#18)
-*No pull requests as of now.
-*Newly assigned task: Presenting the wireframes.(#45)
+* Worked on creating mobile UI wireframes for our project using Figma, emphasizing intuitive navigation and seamless user experience. View wireframes here.(#18)
+* No pull requests as of now.
+* Newly assigned task: Presenting the wireframes.(#45)
 * TL score (0-100) :100
 
 
@@ -50,40 +50,40 @@
 ## Session Date : 20th August 2025
 
 ### Kavya Sahithi (Kavyasahithi006)
-*Presented UX Wire frames and Problem statement .(#42)
-*No pull requests as of now.
-*Newly assigned task: Run and test local setup (mobile).(#80)
+* Presented UX Wire frames and Problem statement .(#42)
+* No pull requests as of now.
+* Newly assigned task: Run and test local setup (mobile).(#80)
 * TL score (0-100) : 100
 
 ### Yoshith (Yoshith-9030)
-*Answered queries on the Wireframe from the Web & Cloud and Mobile teams(#50)
-*No pull requests as of now.
-*Newly assigned task: Run and test local setup (mobile).(#82)
+* Answered queries on the Wireframe from the Web & Cloud and Mobile teams(#50)
+* No pull requests as of now.
+* Newly assigned task: Run and test local setup (mobile).(#82)
 * TL score (0-100) : 90
 
 ### RamSai (a-ramsai)
-*Answered queries on the Wireframe from the Web & Cloud and Mobile teams(#48)
-*Newly assigned task:Creating and analyzing survey .(#77)
+* Answered queries on the Wireframe from the Web & Cloud and Mobile teams(#48)
+* Newly assigned task:Creating and analyzing survey .(#77)
 * TL score (0-100) : 90
 
 ### Ritheesh (ritheeshreddy05)
-*Answered queries on the Wireframe from the Web & Cloud and Mobile teams.(#47)
-*Newly assigned task: Create Backlog Excel sheet .(#81)
+* Answered queries on the Wireframe from the Web & Cloud and Mobile teams.(#47)
+* Newly assigned task: Create Backlog Excel sheet .(#81)
 * TL score (0-100) : 90
 
 ### Amogh (amogh-vnr)
-*Presenting UX Wireframes and Solution (#97)
-*Newly assigned task: Create Backlog Excel sheet.(#)
+* Presenting UX Wireframes and Solution (#97)
+* Newly assigned task: Create Backlog Excel sheet.(#)
 * TL score (0-100) : 85
 
 ### Anudeep (AnudeepReddyVeerati)
-*Preparing and Presenting UX Wireframes (Mobile)(#46)
-*No pull requests as of now.
-*Newly assigned task: Creating and analyzing survey.(#76)
+* Preparing and Presenting UX Wireframes (Mobile)(#46)
+* No pull requests as of now.
+* Newly assigned task: Creating and analyzing survey.(#76)
 * TL score (0-100) : 100
 
 ### Jahnavi (Jahnavi2057)
-*Preparing and Presenting UX Wireframes (Desktop)(#45)
-*No pull requests as of now.
-*Newly assigned task: Run and test local setup (Website).(#83)
+* Preparing and Presenting UX Wireframes (Desktop)(#45)
+* No pull requests as of now.
+* Newly assigned task: Run and test local setup (Website).(#83)
 * TL score (0-100) : 100
