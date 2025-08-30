@@ -95,7 +95,7 @@
 ### Pratiksha
 
 *  **Previous Task:**
-*  **Current Task:**
+*  **Current Task:** Integrating Camera Functionality into  Mobile App 
 * TL score (0-100) : 
 
 ### Bhavya  
