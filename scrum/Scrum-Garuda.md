@@ -45,8 +45,6 @@
 * Newly assigned task: Presenting the wireframes.(#45)
 * TL score (0-100) :100
 
-
-
 ## Session Date : 20th August 2025
 
 ### Kavya Sahithi (Kavyasahithi006)
@@ -87,3 +85,44 @@
 * No pull requests as of now.
 * Newly assigned task: Run and test local setup (Website).(#83)
 * TL score (0-100) : 100
+
+
+
+
+## Session Date : 30th August 2025
+
+### Kavya Sahithi (Kavyasahithi006)
+* Run and test local setup (mobile).(#80)
+* Newly assigned task:Create automation for task tracking (#92)
+* TL score (0-100) : 90
+
+### Yoshith (Yoshith-9030)
+* Run and test local setup (mobile).(#82)
+* Newly assigned task: Create Product Level Status Report (#91)
+* TL score (0-100) : 90
+
+### RamSai (a-ramsai)
+* Creating and analyzing survey .(#77)
+* Newly assigned task:Creating Burn Down Charts (#89)
+* TL score (0-100) : 90
+
+### Ritheesh (ritheeshreddy05)
+* Create Backlog Excel sheet .(#81)
+* Newly assigned task:Create automation for task tracking (#93)
+* TL score (0-100) : 90
+
+### Amogh (amogh-vnr)
+* Create Backlog Excel sheet.(#)
+* Newly assigned task: Make a project cost plan.(#)
+* TL score (0-100) : 85
+
+### Anudeep (AnudeepReddyVeerati)
+* Creating and analyzing survey.(#76)
+* Newly assigned task: Creating Burn down charts (#88)
+* TL score (0-100) : 100
+
+### Jahnavi (Jahnavi2057)
+* Run and test local setup (Website).(#83)
+* Newly assigned task: Identify and surface up risks in delivery. (#90)
+* TL score (0-100) : 95
+
