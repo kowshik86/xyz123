@@ -1,9 +1,8 @@
 // app/LandingPage.tsx
 import React from "react";
-import { View, Text, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
 import { Camera, MapPin } from "phosphor-react-native";
 import { useRouter } from "expo-router";
-import ImageSlider from "../components/ImageSlider";
 import { LinearGradient } from "expo-linear-gradient";
 import MovingRoad from "../components/MovingRoad";
 
@@ -17,7 +16,7 @@ export default function LandingPage() {
 
       {/* Main content */}
       <LinearGradient
-        colors={["#111827AA", "#1F2937AA", "#000000AA"]} // semi-transparent overlay
+        colors={["#111827AA", "#1F2937AA", "#000000AA"]}
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
@@ -40,16 +39,19 @@ export default function LandingPage() {
 
           {/* Hero Section */}
           <View className="items-center px-6 py-12">
-            <View className="w-full h-80 rounded-2xl overflow-hidden mb-0">
-              <ImageSlider />
+            <View className="w-full h-80 rounded-2xl overflow-hidden mb-6">
+              <Image
+                source={require("../assets/images/homeimg.png")}
+                style={{ width: "100%", height: "100%", resizeMode: "cover" }}
+              />
             </View>
 
-            <Text className="text-5xl font-bold text-center mt-0 text-white">
+            <Text className="text-5xl font-bold text-center text-white leading-tight">
               Smart Road{"\n"}
               <Text style={{ color: "orange" }}>Monitoring</Text>
             </Text>
 
-            <Text className="text-lg text-gray-200 text-center mt-6">
+            <Text className="text-lg text-gray-200 text-center mt-6 px-4">
               Detect, report, and track potholes with AI-powered precision.
               {"\n"}Making roads safer, one detection at a time.
             </Text>

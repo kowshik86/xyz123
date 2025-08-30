@@ -5,8 +5,6 @@ module.exports = function (api) {
       "babel-preset-expo",
       "nativewind/babel"
     ],
-    plugins: [
-      "expo-router/babel"
-    ],
+    plugins: [],
   };
 };

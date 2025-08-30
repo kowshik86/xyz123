@@ -16,7 +16,7 @@ export default function ImageSlider() {
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
-    }, 3000); // 3 seconds
+    }, 3000); 
     return () => clearInterval(interval);
   }, []);
 
