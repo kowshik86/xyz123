@@ -102,7 +102,6 @@
 
 * **Previous Task:**  
 * **Current Task:**
-* **Pull requests:** https://github.com/vnr-ibt-july-2025/potholemapper/pull/112
 * TL score (0-100): 
 
 
@@ -114,8 +113,9 @@
 
 ### Charan  
 
-* **Previous Task:** 
-* **Current Task:**
+* **Previous Task:** Added the map API and locations of potholes to the app with Bhavya and integrated it with sample data, checked out the code and successfully ran the dev setup.
+* **Current Task:** 
+* * **Pull requests:** https://github.com/vnr-ibt-july-2025/potholemapper/pull/112
   
 ### Kowshik  
 
