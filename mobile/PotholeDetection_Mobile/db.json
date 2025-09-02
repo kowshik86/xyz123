@@ -5,6 +5,33 @@
       "name": "Manish",
       "email": "manish@hmail.com",
       "password": "$2b$10$26gxWnFHYIaCF4SNyKONgOUxuU0YNdNOUMFfyrkHI69cNpV2.spI."
+    },
+    {
+      "id": "1",
+      "name": "Charan Chandu",
+      "email": "charan@gmail.com",
+      "password": "charan123"
+    },
+    {
+      "id": "2",
+      "name": "Bhavya Sree",
+      "email": "bhavya@gmail.com",
+      "password": "bhavya123"
+    },
+    {
+      "id": "0809",
+      "name": "Charan",
+      "email": "charanchandu@gmail.com",
+      "password": "Charan11"
+    }
+  ],
+  "reports": [
+    {
+      "id": "21b5",
+      "location": "G9RW+FGF, Miyapur Road, Hyderabad, Telangana, 500118, India",
+      "description": "Big",
+      "image": "file:///data/user/0/host.exp.exponent/cache/ExperienceData/%2540charanchandu%252FPotholeDetection_Mobile/ImagePicker/d3f0c92b-ca62-4b1a-9a6f-9815a2dce5f0.jpeg",
+      "createdAt": "2025-09-02T17:30:56.271Z"
     }
   ]
 }
