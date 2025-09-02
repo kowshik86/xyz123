@@ -141,3 +141,11 @@ export default function ReportPothole() {
     </KeyboardAvoidingView>
   );
 }
+
+
+
+// CAMERA 1
+// USER PAGE 2 
+// ADMIN PAGE 2 
+// MAP PAGE 1
+

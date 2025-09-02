@@ -9,7 +9,10 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "config": {
+        "googleMapsApiKey": "AIzaSyBFFySLluwJgKbebRHb7TsmXAVo8cOTfso" 
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -22,7 +25,12 @@
         "ACCESS_COARSE_LOCATION",
         "ACCESS_FINE_LOCATION",
         "FOREGROUND_SERVICE"
-      ]
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBFFySLluwJgKbebRHb7TsmXAVo8cOTfso"
+        }
+      }
     },
     "web": {
       "bundler": "metro",
@@ -30,21 +38,13 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
-        }
-      ]
+      "expo-router"
     ],
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
+      "googleMapsApiKey": "AIzaSyBFFySLluwJgKbebRHb7TsmXAVo8cfso",
       "router": {},
       "eas": {
         "projectId": "926c032b-2d2c-4fcc-83ee-10cc83c0aace"
