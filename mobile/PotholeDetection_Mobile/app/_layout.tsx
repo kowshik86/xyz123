@@ -2,16 +2,18 @@
 import React from "react";
 import { View, StyleSheet } from "react-native";
 import { Stack } from "expo-router";
-import MovingRoad from "../components/MovingRoad"; // your road background component
+import MovingRoad from "../components/MovingRoad"; 
 
 export default function Layout() {
   return (
     <View style={{ flex: 1 }}>
       {/* Moving road background */}
-      <MovingRoad />
+      <View style={StyleSheet.absoluteFill}>
+        <MovingRoad />
+      </View>
 
       {/* Stack screens overlayed on top */}
-<Stack>
+      <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="LandingPage" options={{ title: "Landing" }} />
         <Stack.Screen name="ReportPothole" options={{ title: "Report Pothole" }} />
         <Stack.Screen name="MapPage" options={{ title: "Map" }} />
@@ -19,7 +21,7 @@ export default function Layout() {
         <Stack.Screen name="ProfilePage" options={{ title: "Profile" }} />
         <Stack.Screen name="Login" options={{ title: "Login" }} />
         <Stack.Screen name="Signup" options={{ title: "Signup" }} />
-     </Stack>
+      </Stack>
     </View>
   );
 }

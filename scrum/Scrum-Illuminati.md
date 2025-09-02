@@ -112,6 +112,68 @@ clean, responsive placeholder design matching Product team’s wireframe.
 
 TL score (0-100) :90
 
+## <Date> 20/08/2025
+
+Sai Ritesh – Deployment & Cloud Setup
+
+Deployed application code to cloud environment.
+
+Configured setup for smooth accessibility and integration.
+
+Ensured initial testing after deployment.
+
+TL Score: 100
+
+Charmi Bai – Reusable Components
+
+Designed and implemented reusable UI components (Header, NavBar, Footer, etc.).
+
+Improved code modularity and maintainability.
+
+Ensured responsive design with Tailwind.
+
+TL Score: 100
+
+Rasagna – Database Setup
+
+Set up database for pothole reports and user management.
+
+Defined schema for commuters and municipality users.
+
+Configured DB connections with backend.
+
+TL Score: 100
+
+Pooja Sree – Map Integration APIs
+
+Researched and identified APIs for map integration (location tracking & pothole plotting).
+
+Validated feasibility for real-time updates.
+
+Documented API usage for team reference.
+
+TL Score: 100
+
+Thanmayee – JWT Token Implementation
+
+Worked on JWT-based authentication.
+
+Secured routes for commuters and municipality users.
+
+Integrated with backend auth flow.
+
+TL Score: 100
+
+Nishanth Roy – Mock Code Testing
+
+Performed testing with mock data/code to validate features.
+
+Helped identify early bugs in UI and API connections.
+
+Ensured stability before deployment.
+
+TL Score: 100
+
 * <updates on currently assigned tasks>
 * <url to any pull requests>
 * <url to any newly assigned tasks during the scrum>

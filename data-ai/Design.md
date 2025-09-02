@@ -1,4 +1,4 @@
-# Design - Data & AI for Crowd Monitor
+# Design - Data & AI for Pothole detection
 
 ## Data Collection
 
@@ -27,7 +27,33 @@ Format: JPEG/PNG images with associated GPS metadata (location tags embedded dur
 ## Sample dataset
 
 TODO(ShashankVinnakota): Fill this section based on your analysis.
+## Dataset Collection
 
+Collected dataset of 25 images with geo - location
+
+## Py code to call the prebuilt/pretrained AI API - Data & AI
+
+Work Done
+Integrated Roboflow Inference API using InferenceHTTPClient.
+Loaded a sample road image from images/.
+Sent the image to a pretrained pothole detection model (pothole-detection-bqu6s-dwjbo/1).
+Parsed API predictions (class, confidence, bounding box).
+Drew bounding boxes + labels on the image using OpenCV.
+Saved the annotated output in a results/ folder with a unique timestamp.
+
+## Analyze and compute accuracy (precision, recall and other AI/ML evaluation params) from using the pre-trained APIs evaluation using the manually labeled data set.
+
+This section documents the evaluation of the pothole detection model's performance on a sample dataset of 25 images. The evaluation was conducted by comparing the predictions from a pre-trained Roboflow model against a manually verified ground truth for each image
+
+True Positives (TP): 8
+False Positives (FP): 2
+False Negatives (FN): 4
+True Negatives (TN): 11
+
+--- Final Metrics ---
+Accuracy:  0.76
+Precision: 0.80
+Recall:    0.67
 ## Generic chatbots
 THE SAMPLE DATASET I USED IS:https://github.com/vnr-ibt-july-2025/potholemapper/tree/main/data-ai/Potholes%20final%20dataset
 
@@ -109,6 +135,7 @@ A comparative analysis was conducted using a manually labeled dataset of 25 samp
 
 
 ---
+[Total Metrics](https://docs.google.com/spreadsheets/d/1_JlfQ6gHS65C_Jl_q98kOKG3r-65FTVPf1XHzSsUf5I/edit?usp=sharing) can be found here.
 
 ## Key Takeaways
 
@@ -160,6 +187,12 @@ Microsoft Azure Computer Vision – combines CNNs and transformer-based vision m
 Clarifai API – utilizes CNNs and custom embedding models for visual search, detection, and classification tasks. Expo location api uses Uses mobile device’s native GPS + accelerometer sensors, wrapped via React Native’s expo-location module.Google maps sdk,firebase firestore+storage uses no specific algorithm.FCM uses no ai,uses pub or sub notification mechanism.Firebase Auth uses Uses OAuth2.0, Secure Token Authentication (JWT) internally.
 
 These APIs implement deep learning architectures such as CNNs, R-CNN variants, and transformer-based vision models to analyze images. The process generally involves feature extraction, object localization, and classification to provide insights from visual data. The analysis ensures accurate detection, categorization, and description of visual elements for integration into applications.
+
+## Pre-built api to be used
+Roboflow is being used, we have chosen it based on the fact that it has large dataset on potholes and the pre-trained model is giving good results.
+
+## Giving the api to web-cloud team
+Configured the roboflow and updated the web and cloud team.
 
 ## Privacy
 

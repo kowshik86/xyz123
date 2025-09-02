@@ -1,0 +1,10 @@
+{
+  "users": [
+    {
+      "id": "301d",
+      "name": "Manish",
+      "email": "manish@hmail.com",
+      "password": "$2b$10$26gxWnFHYIaCF4SNyKONgOUxuU0YNdNOUMFfyrkHI69cNpV2.spI."
+    }
+  ]
+}
