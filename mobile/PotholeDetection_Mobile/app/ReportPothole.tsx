@@ -9,32 +9,35 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  Image,
 } from "react-native";
 import { MapPin, Camera } from "phosphor-react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Location from "expo-location";
+import * as ImagePicker from "expo-image-picker";
+import axios from "axios";
 
 export default function ReportPothole() {
   const screenWidth = Dimensions.get("window").width;
-  const [location, setLocation] = useState("");
 
-  // Function to fetch GPS location and convert to address
+  const [location, setLocation] = useState("");
+  const [description, setDescription] = useState("");
+  const [image, setImage] = useState<string | null>(null);
+
+  const API_URL = "http://192.168.137.1:5000/reports";
+
+  // Fetch GPS location and convert to address
   const getLocation = async () => {
     try {
       let { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
-        Alert.alert(
-          "Permission Denied",
-          "Location permission is required to fetch GPS coordinates."
-        );
+        Alert.alert("Permission Denied", "Location permission is required.");
         return;
       }
 
-      // Get GPS coordinates
       let loc = await Location.getCurrentPositionAsync({});
       const { latitude, longitude } = loc.coords;
 
-      // Convert to human-readable address
       let address = await Location.reverseGeocodeAsync({
         latitude,
         longitude,
@@ -42,7 +45,6 @@ export default function ReportPothole() {
 
       if (address.length > 0) {
         const place = address[0];
-        // Build readable address string
         const fullAddress = `${place.name ? place.name + ", " : ""}${
           place.street ? place.street + ", " : ""
         }${place.city ? place.city + ", " : ""}${
@@ -51,11 +53,85 @@ export default function ReportPothole() {
 
         setLocation(fullAddress);
       } else {
-        // fallback to lat/long if address fails
         setLocation(`${latitude.toFixed(5)}, ${longitude.toFixed(5)}`);
       }
     } catch (error) {
       Alert.alert("Error", "Could not fetch location.");
+    }
+  };
+
+  // Open camera or gallery
+  const handleImagePicker = async () => {
+    Alert.alert("Upload Photo", "Choose an option", [
+      {
+        text: "Take Photo",
+        onPress: async () => {
+          const cameraPerm = await ImagePicker.requestCameraPermissionsAsync();
+          if (!cameraPerm.granted) {
+            Alert.alert("Permission Denied", "Camera access is required.");
+            return;
+          }
+
+          const result = await ImagePicker.launchCameraAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            quality: 0.7,
+          });
+
+          if (!result.canceled) {
+            setImage(result.assets[0].uri);
+          }
+        },
+      },
+      {
+        text: "Choose from Gallery",
+        onPress: async () => {
+          const galleryPerm =
+            await ImagePicker.requestMediaLibraryPermissionsAsync();
+          if (!galleryPerm.granted) {
+            Alert.alert("Permission Denied", "Gallery access is required.");
+            return;
+          }
+
+          const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            quality: 0.7,
+          });
+
+          if (!result.canceled) {
+            setImage(result.assets[0].uri);
+          }
+        },
+      },
+      { text: "Cancel", style: "cancel" },
+    ]);
+  };
+
+  // Submit report to JSON server
+  const handleSubmit = async () => {
+    if (!location || !description || !image) {
+      Alert.alert("Error", "Please fill all fields and upload a photo!");
+      return;
+    }
+
+    try {
+      const newReport = {
+        location,
+        description,
+        image,
+        createdAt: new Date().toISOString(),
+      };
+
+      await axios.post(API_URL, newReport);
+
+      Alert.alert("✅ Success", "Pothole reported successfully!");
+      setLocation("");
+      setDescription("");
+      setImage(null);
+    } catch (error) {
+      console.error(error);
+      Alert.alert("❌ Error", "Could not submit the report.");
     }
   };
 
@@ -78,7 +154,7 @@ export default function ReportPothole() {
           showsVerticalScrollIndicator={false}
         >
           {/* Title */}
-          <Text className="text-4xl font-extrabold text-white text-center mb-8">
+          <Text className="text-4xl font-extrabold text-yellow-400 text-center mb-8">
             Report a Pothole
           </Text>
 
@@ -95,8 +171,8 @@ export default function ReportPothole() {
                 placeholderTextColor="#d1d5db"
                 className="flex-1 px-3 py-3 text-white"
                 value={location}
-                onFocus={getLocation} // fetch GPS + address when user taps
-                onChangeText={setLocation} // allow manual edits too
+                onFocus={getLocation}
+                onChangeText={setLocation}
               />
             </View>
 
@@ -107,25 +183,43 @@ export default function ReportPothole() {
               multiline
               numberOfLines={4}
               className="bg-white/20 text-white px-4 py-3 rounded-xl mb-4"
+              value={description}
+              onChangeText={setDescription}
             />
 
-            {/* Upload/Camera Button */}
-            <TouchableOpacity className="flex-row items-center justify-center bg-yellow-400 rounded-xl py-4 mb-6 shadow-md">
-              <Camera size={22} color="white" />
+            {/* Upload Photo */}
+            <TouchableOpacity
+              onPress={handleImagePicker}
+              className="flex-row items-center justify-center bg-blue-600 rounded-xl py-4 mb-4 shadow-md"
+            >
+              <Camera size={22} color="black" />
               <Text className="text-black font-bold text-lg ml-2">
-                Upload Photo
+                {image ? "Change Photo" : "Upload Photo"}
               </Text>
             </TouchableOpacity>
 
+            {/* Show Preview */}
+            {image && (
+              <Image
+                source={{ uri: image }}
+                style={{
+                  width: "100%",
+                  height: 200,
+                  borderRadius: 12,
+                  marginBottom: 16,
+                }}
+              />
+            )}
+
             {/* Submit Button */}
             <LinearGradient
-              colors={["#3B82F6", "#2563EB"]}
+              colors={["#facc15", "#eab308"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
-              className=" shadow-lg"
+              className="rounded-xl shadow-lg"
             >
-              <TouchableOpacity className="py-4 rounded-xl">
-                <Text className="text-white text-center font-bold text-lg">
+              <TouchableOpacity onPress={handleSubmit} className="py-4 rounded-xl">
+                <Text className="text-black text-center font-extrabold text-lg">
                   Submit Report
                 </Text>
               </TouchableOpacity>
@@ -141,11 +235,3 @@ export default function ReportPothole() {
     </KeyboardAvoidingView>
   );
 }
-
-
-
-// CAMERA 1
-// USER PAGE 2 
-// ADMIN PAGE 2 
-// MAP PAGE 1
-

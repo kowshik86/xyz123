@@ -1,134 +1,99 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  Dimensions,
-  Alert,
-} from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { View, Text, TextInput, TouchableOpacity, Alert } from "react-native";
+import axios from "axios";
 import { useRouter } from "expo-router";
 
 export default function Signup() {
-  const router = useRouter();
-  const screenWidth = Dimensions.get("window").width;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const router = useRouter();
 
-  const handleSignup = () => {
-    if (!name || !email || !password || !confirmPassword) {
-      Alert.alert("Error", "Please fill all fields");
+  const handleSignup = async () => {
+    if (!name || !email || !password) {
+      Alert.alert("Error", "Please fill all fields!");
       return;
     }
-    if (password !== confirmPassword) {
-      Alert.alert("Error", "Passwords do not match");
-      return;
+
+    try {
+      const res = await axios.get(`http://192.168.137.1:5000/users?email=${email}`);
+      
+      if (res.data.length > 0) {
+        Alert.alert("Error", "Email already exists!");
+        return;
+      }
+
+      await axios.post("http://192.168.137.1:5000/users", {
+        name,
+        email,
+        password,
+      });
+
+      Alert.alert("Success", "Account created successfully!");
+      router.push("/LandingPage"); // Navigate to Home screen after signup
+    } catch (error) {
+      Alert.alert("Error", "Failed to register. Try again!");
     }
-    Alert.alert("Success", "Account created!");
-    router.push("/Login");
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      className="flex-1"
-    >
-      <LinearGradient
-        colors={["#111827", "#1F2937", "#000000"]}
-        className="flex-1 justify-center items-center px-4"
-      >
-        <ScrollView
-          contentContainerStyle={{
-            flexGrow: 1,
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-          showsVerticalScrollIndicator={false}
+    <View className="flex-1 bg-black justify-center items-center p-6">
+      {/* Title */}
+      <Text className="text-yellow-400 text-3xl font-bold mb-8">
+        Create Account
+      </Text>
+
+      {/* Glassy Card */}
+      <View className="w-full max-w-sm bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 shadow-lg">
+        {/* Name Field */}
+        <Text className="text-white text-lg mb-2">Full Name</Text>
+        <TextInput
+          placeholder="Enter your name"
+          placeholderTextColor="#888"
+          value={name}
+          onChangeText={setName}
+          className="w-full bg-white/20 text-white rounded-xl p-3 mb-4"
+        />
+
+        {/* Email Field */}
+        <Text className="text-white text-lg mb-2">Email</Text>
+        <TextInput
+          placeholder="Enter your email"
+          placeholderTextColor="#888"
+          keyboardType="email-address"
+          value={email}
+          onChangeText={setEmail}
+          className="w-full bg-white/20 text-white rounded-xl p-3 mb-4"
+        />
+
+        {/* Password Field */}
+        <Text className="text-white text-lg mb-2">Password</Text>
+        <TextInput
+          placeholder="Enter your password"
+          placeholderTextColor="#888"
+          secureTextEntry
+          value={password}
+          onChangeText={setPassword}
+          className="w-full bg-white/20 text-white rounded-xl p-3 mb-6"
+        />
+
+        {/* Signup Button */}
+        <TouchableOpacity
+          onPress={handleSignup}
+          className="w-full bg-yellow-400 py-3 rounded-xl active:opacity-80"
         >
-          {/* Title */}
-          <Text className="text-3xl font-bold text-white mb-8 text-center">
+          <Text className="text-black text-lg font-bold text-center">
             Sign Up
           </Text>
+        </TouchableOpacity>
 
-          {/* Signup Card */}
-          <View
-            style={{ width: screenWidth * 0.9 }}
-            className="bg-white/10 rounded-2xl p-6 shadow-2xl border border-white/20 backdrop-blur-xl"
-          >
-            {/* Name */}
-            <Text className="text-white mb-2 text-sm font-medium">Name</Text>
-            <TextInput
-              value={name}
-              onChangeText={setName}
-              placeholder="Enter your name"
-              placeholderTextColor="#d1d5db"
-              className="bg-white/20 text-white px-4 py-3 rounded-xl mb-4 border border-white/20"
-            />
-
-            {/* Email */}
-            <Text className="text-white mb-2 text-sm font-medium">Email</Text>
-            <TextInput
-              value={email}
-              onChangeText={setEmail}
-              placeholder="Enter your email"
-              placeholderTextColor="#d1d5db"
-              className="bg-white/20 text-white px-4 py-3 rounded-xl mb-4 border border-white/20"
-            />
-
-            {/* Password */}
-            <Text className="text-white mb-2 text-sm font-medium">Password</Text>
-            <TextInput
-              value={password}
-              onChangeText={setPassword}
-              placeholder="Enter your password"
-              placeholderTextColor="#d1d5db"
-              secureTextEntry
-              className="bg-white/20 text-white px-4 py-3 rounded-xl mb-4 border border-white/20"
-            />
-
-            {/* Confirm Password */}
-            <Text className="text-white mb-2 text-sm font-medium">
-              Confirm Password
-            </Text>
-            <TextInput
-              value={confirmPassword}
-              onChangeText={setConfirmPassword}
-              placeholder="Confirm your password"
-              placeholderTextColor="#d1d5db"
-              secureTextEntry
-              className="bg-white/20 text-white px-4 py-3 rounded-xl mb-6 border border-white/20"
-            />
-
-            {/* Signup Button */}
-            <TouchableOpacity
-              className="py-4 rounded-xl shadow-lg"
-              style={{ backgroundColor: "#FACC15" }}
-              onPress={handleSignup}
-            >
-              <Text className="text-center text-black font-bold text-lg">
-                Sign Up
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Footer */}
-          <Text className="text-gray-300 mt-6 text-sm text-center">
-            Already have an account?{" "}
-            <Text
-              className="text-yellow-400 font-semibold"
-              onPress={() => router.push("/Login")}
-            >
-              Login
-            </Text>
+        {/* Already Have Account */}
+        <TouchableOpacity onPress={() => router.push("/Login")}>
+          <Text className="text-yellow-400 text-center mt-4">
+            Already have an account? Login
           </Text>
-        </ScrollView>
-      </LinearGradient>
-    </KeyboardAvoidingView>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 }
