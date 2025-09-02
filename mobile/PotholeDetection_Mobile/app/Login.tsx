@@ -1,29 +1,28 @@
-import axios from "axios";
-import React, { useState, ChangeEvent, FormEvent } from "react";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  StyleSheet,
+} from "react-native";
 import { useRouter } from "expo-router";
+import axios from "axios";
 import bcrypt from "bcryptjs";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-interface FormData {
-  name: string;
-  email: string;
-  password: string;
-}
-
-const Login: React.FC = () => {
+export default function Login() {
   const router = useRouter();
   const [isSignup, setIsSignup] = useState(false);
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
   });
-  const [message, setMessage] = useState("");
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (key: string, value: string) => {
+    setFormData({ ...formData, [key]: value });
   };
 
   const validatePassword = (password: string) => {
@@ -32,164 +31,144 @@ const Login: React.FC = () => {
   };
 
   // Signup handler
-  const handleSignup = async (e: FormEvent) => {
-    e.preventDefault();
-
+  const handleSignup = async () => {
     if (!validatePassword(formData.password)) {
-      setMessage("Password must be at least 6 characters and include a number.");
+      Alert.alert("Error", "Password must be at least 6 characters and include a number.");
       return;
     }
 
     try {
-      // check if email already exists
-      const res = await axios.get(
-        `http://localhost:5000/users?email=${formData.email}`
-      );
+      const res = await axios.get(`http://localhost:5000/users?email=${formData.email}`);
       if (res.data.length > 0) {
-        setMessage("Email already registered. Please login.");
+        Alert.alert("Error", "Email already registered. Please login.");
         return;
       }
 
-      // hash the password before saving
       const hashedPassword = await bcrypt.hash(formData.password, 10);
-
-      // save user with hashed password
       await axios.post("http://localhost:5000/users", {
         ...formData,
         password: hashedPassword,
       });
 
-      setMessage("Signup successful! You can now login.");
+      Alert.alert("Success", "Signup successful! You can now login.");
       setIsSignup(false);
     } catch (err) {
-      setMessage("Error during signup.");
+      Alert.alert("Error", "Error during signup.");
     }
   };
 
   // Login handler
-  const handleLogin = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleLogin = async () => {
     try {
-      const res = await axios.get(
-        `http://localhost:5000/users?email=${formData.email}`
-      );
-
+      const res = await axios.get(`http://localhost:5000/users?email=${formData.email}`);
       if (res.data.length > 0) {
         const user = res.data[0];
-
-        // compare entered password with stored hashed password
         const isMatch = await bcrypt.compare(formData.password, user.password);
 
         if (isMatch) {
-          setMessage(`Welcome back, ${user.name}!`);
-          localStorage.setItem("user", JSON.stringify(user));
-          setTimeout(() => {
-            router.replace("/");
-          }, 1000);
+          await AsyncStorage.setItem("user", JSON.stringify(user));
+          Alert.alert("Success", `Welcome back, ${user.name}!`);
+          router.replace("/");
         } else {
-          setMessage("Invalid email or password.");
+          Alert.alert("Error", "Invalid email or password.");
         }
       } else {
-        setMessage("Invalid email or password.");
+        Alert.alert("Error", "Invalid email or password.");
       }
     } catch (err) {
-      setMessage("Error during login.");
+      Alert.alert("Error", "Error during login.");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-xl shadow-lg">
-        <div>
-          <h2 className="mt-4 text-center text-3xl font-extrabold text-gray-900">
-            {isSignup ? "Create your account" : "Welcome back"}
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            {isSignup ? "Sign up to get started" : "Sign in to your account"}
-          </p>
-        </div>
+    <View style={styles.container}>
+      <Text style={styles.title}>{isSignup ? "Create your account" : "Welcome back"}</Text>
+      <Text style={styles.subtitle}>
+        {isSignup ? "Sign up to get started" : "Sign in to your account"}
+      </Text>
 
-        <form
-          className="mt-8 space-y-6"
-          onSubmit={isSignup ? handleSignup : handleLogin}
-        >
-          <div className="rounded-md space-y-4">
-            {isSignup && (
-              <div>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  className="appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Full Name"
-                  onChange={handleChange}
-                />
-              </div>
-            )}
+      {isSignup && (
+        <TextInput
+          style={styles.input}
+          placeholder="Full Name"
+          value={formData.name}
+          onChangeText={(text) => handleChange("name", text)}
+        />
+      )}
 
-            <div>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="Email address"
-                onChange={handleChange}
-              />
-            </div>
+      <TextInput
+        style={styles.input}
+        placeholder="Email address"
+        value={formData.email}
+        onChangeText={(text) => handleChange("email", text)}
+      />
 
-            <div>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="Password"
-                onChange={handleChange}
-              />
-            </div>
-          </div>
+      <TextInput
+        style={styles.input}
+        placeholder="Password"
+        secureTextEntry
+        value={formData.password}
+        onChangeText={(text) => handleChange("password", text)}
+      />
 
-          {message && (
-            <div
-              className={`text-sm text-center p-2 rounded ${
-                message.includes("successful") || message.includes("Welcome")
-                  ? "bg-green-100 text-green-700"
-                  : "bg-red-100 text-red-700"
-              }`}
-            >
-              {message}
-            </div>
-          )}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={isSignup ? handleSignup : handleLogin}
+      >
+        <Text style={styles.buttonText}>{isSignup ? "Sign up" : "Sign in"}</Text>
+      </TouchableOpacity>
 
-          <div>
-            <button
-              type="submit"
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              {isSignup ? "Sign up" : "Sign in"}
-            </button>
-          </div>
-        </form>
-
-        <div className="text-sm text-center">
-          <p className="text-gray-600">
-            {isSignup ? "Already have an account?" : "Don't have an account?"}{" "}
-            <button
-              onClick={() => setIsSignup(!isSignup)}
-              className="font-medium text-blue-600 hover:text-blue-500"
-            >
-              {isSignup ? "Sign in" : "Sign up"}
-            </button>
-          </p>
-        </div>
-      </div>
-    </div>
+      <TouchableOpacity onPress={() => setIsSignup(!isSignup)}>
+        <Text style={styles.switchText}>
+          {isSignup ? "Already have an account? Sign in" : "Don't have an account? Sign up"}
+        </Text>
+      </TouchableOpacity>
+    </View>
   );
-};
+}
 
-export default Login;
-
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#111827",
+    padding: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "white",
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#9CA3AF",
+    marginBottom: 20,
+  },
+  input: {
+    width: "100%",
+    backgroundColor: "white",
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 12,
+  },
+  button: {
+    width: "100%",
+    backgroundColor: "#2563EB",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  buttonText: {
+    color: "white",
+    fontWeight: "bold",
+    fontSize: 16,
+  },
+  switchText: {
+    color: "#FACC15",
+    marginTop: 10,
+    fontSize: 14,
+  },
+});
