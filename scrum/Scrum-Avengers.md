@@ -94,41 +94,72 @@
 
 ### Pratiksha
 
-*  **Previous Task:**
-*  **Current Task:** Integrating Camera Functionality into  Mobile App 
-* TL score (0-100) : 
+* **Previous Task:** Successfully completed the setup of the Google Play Store developer account, including verifying access to an Android device and confirming the contact phone number.  
+* **Current Task:** Integrating Camera Functionality into Mobile App  
+* **Task Status:** Completed 
+* **Task Merged:** Yes
+* **TL Score (0-100):** 100
+
+---
 
 ### Bhavya  
 
-* **Previous Task:**  
-* **Current Task:**  
-* TL score (0-100): 
+* **Previous Task:** Added the map API and locations of potholes to the app with Charan and integrated it with sample data, checked out the code, and successfully ran the dev setup.  
+* **Current Task:** Creating a Profile for Admin and integrating individual codes into the main code.  
+* **Task Status:** Completed
+* **Task Merged:** Yes
+* **TL Score (0-100):** 100
 
+---
 
 ### Manish  
 
-* **Previous Task:**
-* **Current Task:**
-* TL score (0-100): 
+* **Previous Task:** Answered queries on the API list to the Web & Cloud team and worked on authentication forms and validation.  
+* **Current Task:** Fetching data from local DB and integrating it into the map API.  
+* **Task Status:** Completed 
+* **Task Merged:** Yes
+* **TL Score (0-100):** 100
+
+---
 
 ### Charan  
 
-* **Previous Task:** 
-* **Current Task:**
-  
+* **Previous Task:** Added the map API and locations of potholes to the app with Bhavya and integrated it with sample data, checked out the code, and successfully ran the dev setup.  
+* **Current Task:** Creating a Profile for Admin and integrating individual codes into the main code.  
+* **Pull Requests:** [#112](https://github.com/vnr-ibt-july-2025/potholemapper/pull/112)  
+* **Task Status:** Completed 
+* **Task Merged:** Yes
+
+---
+
 ### Kowshik  
 
-* **Previous Task:** 
-* **Current Task:** 
-* TL score (0-100): 
+* **Previous Task:** Answered queries on the API list to the Web & Cloud team and worked on authentication forms and validation.  
+* **Current Task:** Creating a Profile for User by fetching data from local DB.  
+* **Task Status:** Completed
+* **Task Merged:** Yes
+* **TL Score (0-100):** 100
+  
+---
 
 ### Nithya  
 
-* **Previous Task:**
-* **Current Task:** 
-* TL score (0-100): 
+* **Previous Task:** Integrated reverse geocoding to display readable addresses instead of raw coordinates, tested the feature in Expo Go, and committed changes to the repository.  
+* **Current Task:** Creating a Profile for User by fetching data from local DB.   
+* **Task Status:** Completed  
+* **Task Merged:** Yes
+* **TL Score (0-100):** 100 
+
+---
 
 ### Hemanth  
+
+* **Previous Task:** N/A (Absent)  
+* **Current Task:** N/A  
+* **Task Status:** Incomplete  
+* **Task Merged:** No
+* **TL Score (0-100):** 0  
+ 
 
 
 
