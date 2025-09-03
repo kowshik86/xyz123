@@ -90,6 +90,46 @@
 * Issue: #74  
 * TL score (0-100):
 
+## Session Date : 30th August 2025
 
+### Goutham Lingoju (gouthamlingoju)
+* Analyze and compute accuracy (precision, recall and other AI/ML evaluation params) from the Generic chatbot evaluation using the manually labeled data set.
+* Issue: #75
+* Newly assigned task: Collect more data,clean and setup process
+* Issue: #98  
+* TL score (0-100):
 
+### Pranavi Manthena (Pranavi1110)
+* Document the API request/response for integration by the Web & Cloud team. 
+* Issue id:#73
+* Newly assigned task:Provide AI APIs for the Web & Cloud team
+* Issue id:#109
+* TL score (0-100):
 
+### Karthik Gajavelly (karthikG0017)
+* Analyzed and computed accuracy (precision, recall, and other AI/ML evaluation parameters) for the pre-trained API using the manually labeled dataset  
+* Issue id: #71  
+* Newly assigned task: Clean the data. Setup process.  
+* Issue id: #111  
+* TL score (0-100):
+
+### Architha Mahendra (architha-196)
+* Document the prompts used for generic chatbot evaluation  
+* Issue: #70 
+* Newly assigned task: Explore fine tuning of the foundational models
+* Issue id:#95
+* Tl score(0-100):
+
+### Shashank Vinnakota (ShashankVinnakota)
+* Analyze and compute accuracy (precision, recall, and other AI/ML evaluation parameters) for the pre-trained API using the manually labeled dataset.  
+* Issue id: #72
+* Newly assigned task:Collect more data,clean and setup process
+* Issue id: #110
+* Tl score(0-100):
+
+### Raavi Havish (Raavi-Havish)
+* Document the Api request/response
+* Issue id:#74
+* Newly assigned task: Explore fine tuning of the foundational models
+* Issue id:#96
+* Tl score(0-100):
