@@ -126,7 +126,7 @@
 
 * **Previous Task:** Added the map API and locations of potholes to the app with Bhavya and integrated it with sample data, checked out the code, and successfully ran the dev setup.  
 * **Current Task:** Creating a Profile for Admin and integrating individual codes into the main code.  
-* **Pull Requests:** [#112](https://github.com/vnr-ibt-july-2025/potholemapper/pull/112)  
+* **Pull Requests:** [#112](https://github.com/vnr-ibt-july-2025/potholemapper/pull/112)  https://github.com/vnr-ibt-july-2025/potholemapper/pull/113
 * **Task Status:** Completed 
 * **Task Merged:** Yes
 
