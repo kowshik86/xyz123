@@ -95,7 +95,7 @@
 ### Goutham Lingoju (gouthamlingoju)
 * Analyze and compute accuracy (precision, recall and other AI/ML evaluation params) from the Generic chatbot evaluation using the manually labeled data set.
 * Issue: #75
-* Newly assigned task: Collect more data,clean and setup process
+* Newly assigned task: Clean and setup process
 * Issue: #98  
 * TL score (0-100):
 
@@ -109,7 +109,7 @@
 ### Karthik Gajavelly (karthikG0017)
 * Analyzed and computed accuracy (precision, recall, and other AI/ML evaluation parameters) for the pre-trained API using the manually labeled dataset  
 * Issue id: #71  
-* Newly assigned task: Clean the data. Setup process.  
+* Newly assigned task: Collect more data,Clean the data. Setup process.  
 * Issue id: #111  
 * TL score (0-100):
 
