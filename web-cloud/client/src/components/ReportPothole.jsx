@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE } from '../config/api';
 
 const ReportPothole = () => {
   const { user } = useAuth();
@@ -11,22 +12,46 @@ const ReportPothole = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // TODO: Implement actual submission logic
-    setTimeout(() => {
-      alert('Pothole report submitted successfully!');
-      setFormData({
-        location: '',
-        description: '',
-        severity: 'medium',
-        image: null
-      });
-      setIsSubmitting(false);
-    }, 2000);
-  };
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+  setIsSubmitting(true);
+
+  try {
+    let base64Image = "";
+    if (formData.image) {
+      base64Image = await toBase64(formData.image);
+    }
+
+    const response = await fetch(`${API_BASE}/report/upload`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        submittedBy: user.id,
+        location: formData.location,
+        description: formData.description,
+        severity: formData.severity,
+        image: base64Image
+      }),
+    });
+
+    const data = await response.json();
+    console.log("Response:", data);
+    alert(JSON.stringify(data));
+  } catch (err) {
+    console.error("Upload failed", err);
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+const toBase64 = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = (error) => reject(error);
+  });
+
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
@@ -94,15 +119,15 @@ const ReportPothole = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Photo (Optional)
+                Photo *
               </label>
               <input
-                type="file"
-                name="image"
-                onChange={handleChange}
-                accept="image/*"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              />
+             type="file"
+             name="image"
+             accept="image/*"
+             capture="environment"
+             onChange={handleChange}
+           />
               <p className="text-sm text-gray-500 mt-2">Upload a photo to help identify the pothole</p>
             </div>
 

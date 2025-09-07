@@ -11,56 +11,54 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     unique: true,
-    lowercase: true,
-    trim: true
+    trim: true,
+    lowercase: true
   },
   password: {
     type: String,
-    required: true,
-    minlength: 6
+    required: true
+  },
+  phone: {
+    type: String,
+    trim: true
   },
   role: {
     type: String,
     enum: ['commuter', 'municipality', 'admin'],
     default: 'commuter'
   },
-  phone: {
-    type: String,
-    required: function() {
-      return this.role === 'municipality' || this.role === 'admin';
-    }
-  },
-  department: {
-    type: String,
-    required: function() {
-      return this.role === 'municipality';
-    }
-  },
   isActive: {
     type: Boolean,
     default: true
   },
+  rewardPoints: {
+    type: Number,
+    default: 0
+  },
+  totalReports: {
+    type: Number,
+    default: 0
+  },
+  completedReports: {
+    type: Number,
+    default: 0
+  },
+  achievements: [{
+    name: String,
+    description: String,
+    unlockedAt: Date,
+    icon: String
+  }],
+  municipalityArea: {
+    type: String,
+    default: null // For location-based assignment
+  },
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: function() {
-      return this.role === 'municipality';
-    }
+    ref: 'User'
   }
 }, {
   timestamps: true
-});
-
-// Prevent multiple admin accounts
-userSchema.pre('save', async function(next) {
-  if (this.role === 'admin' && this.isNew) {
-    const existingAdmin = await mongoose.model('User').findOne({ role: 'admin' });
-    if (existingAdmin && existingAdmin._id.toString() !== this._id.toString()) {
-      const error = new Error('Only one admin account is allowed');
-      return next(error);
-    }
-  }
-  next();
 });
 
 // Hash password before saving
@@ -79,13 +77,6 @@ userSchema.pre('save', async function(next) {
 // Compare password method
 userSchema.methods.comparePassword = async function(candidatePassword) {
   return bcrypt.compare(candidatePassword, this.password);
-};
-
-// Remove password from JSON output
-userSchema.methods.toJSON = function() {
-  const userObject = this.toObject();
-  delete userObject.password;
-  return userObject;
 };
 
 module.exports = mongoose.model('User', userSchema);

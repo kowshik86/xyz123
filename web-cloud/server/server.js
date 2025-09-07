@@ -1,19 +1,16 @@
 const exp = require('express');
 const cors = require('cors');
-const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const connect = require('./config/db');
 
 const app = exp();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
-  credentials: true
-}));
-app.use(exp.json());
-app.use(cookieParser());
+// CORS configuration
+app.use(cors());
+// app.use(exp.json());
+app.use(exp.json({ limit: "10mb" })); // allow up to 10MB JSON payloads
+app.use(exp.urlencoded({ limit: "10mb", extended: true }));
 
 // Routes
 app.get('/api/hello', (req, res) => {
@@ -22,6 +19,9 @@ app.get('/api/hello', (req, res) => {
 
 // Auth routes
 app.use('/api/auth', require('./routes/auth'));
+
+// Report routes
+app.use('/api/report', require('./routes/reportroute'));
 
 // Connect DB, then start server
 connect().then(() => {
