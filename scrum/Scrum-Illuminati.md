@@ -1,6 +1,6 @@
 # Scrum Notes
 
-## <Date> 13/08/2025
+## <Date> 20/08/2025
 
 **Sai Ritesh**-Wireframes Implemented: Created placeholder pages based on Product team’s wireframes.
 
@@ -112,7 +112,7 @@ clean, responsive placeholder design matching Product team’s wireframe.
 
 TL score (0-100) :90
 
-## <Date> 20/08/2025
+## <Date> 30/08/2025
 
 Sai Ritesh – Deployment & Cloud Setup
 
