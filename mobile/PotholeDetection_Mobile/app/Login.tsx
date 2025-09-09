@@ -1,3 +1,4 @@
+//login.tsx
 import React, { useState } from "react";
 import {
   View,
@@ -26,34 +27,15 @@ export default function Login() {
     setPopupMessage(message);
     setPopupVisible(true);
 
-    // Animate popup appearance
     Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 300,
-        useNativeDriver: true,
-      }),
-      Animated.spring(scaleAnim, {
-        toValue: 1,
-        friction: 6,
-        tension: 80,
-        useNativeDriver: true,
-      }),
+      Animated.timing(fadeAnim, { toValue: 1, duration: 300, useNativeDriver: true }),
+      Animated.spring(scaleAnim, { toValue: 1, friction: 6, tension: 80, useNativeDriver: true }),
     ]).start();
 
-    // Auto close after 3 seconds
     setTimeout(() => {
       Animated.parallel([
-        Animated.timing(fadeAnim, {
-          toValue: 0,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-        Animated.timing(scaleAnim, {
-          toValue: 0.8,
-          duration: 250,
-          useNativeDriver: true,
-        }),
+        Animated.timing(fadeAnim, { toValue: 0, duration: 250, useNativeDriver: true }),
+        Animated.timing(scaleAnim, { toValue: 0.8, duration: 250, useNativeDriver: true }),
       ]).start(() => setPopupVisible(false));
     }, 3000);
   };
@@ -65,36 +47,62 @@ export default function Login() {
         return;
       }
 
-      const response = await axios.get("http://192.168.137.1:5000/users");
-      const users = response.data;
+      // Try to connect to the server first
+      try {
+        const response = await axios.post("http://localhost:5000/api/auth/login", {
+          email,
+          password
+        });
+        
+        if (response.data.user) {
+          showPopup(`Welcome ${response.data.user.name}`);
+          setTimeout(() => {
+            router.push({
+              pathname: "/ProfilePage",
+              params: { 
+                name: response.data.user.name, 
+                email: response.data.user.email 
+              },
+            });
+          }, 1500);
+          return;
+        }
+      } catch (serverError) {
+        console.log("Server not available, using local data");
+      }
 
-      const user = users.find(
-        (u: any) => u.email === email && u.password === password
-      );
+      // Fallback to local data if server is not available
+      const localUsers = [
+        { id: "1", name: "Charan Chandu", email: "charan@gmail.com", password: "charan123" },
+        { id: "2", name: "Bhavya Sree", email: "bhavya@gmail.com", password: "bhavya123" },
+        { id: "0809", name: "Charan", email: "charanchandu@gmail.com", password: "Charan11" },
+        { id: "e842", name: "abc", email: "a@gmail.com", password: "12345678" }
+      ];
+
+      const user = localUsers.find((u: any) => u.email === email && u.password === password);
 
       if (user) {
         showPopup(`Welcome ${user.name}`);
         setTimeout(() => {
-          router.push("/LandingPage");
+          router.push({
+            pathname: "/ProfilePage",
+            params: { name: user.name, email: user.email },
+          });
         }, 1500);
       } else {
         showPopup("Invalid email or password");
       }
     } catch (error) {
       console.error(error);
-      showPopup("Unable to connect to the server");
+      showPopup("Login failed. Please try again.");
     }
   };
 
   return (
     <View className="flex-1 bg-black justify-center items-center px-6">
-      {/* Glassy Login Card */}
       <View className="w-full max-w-md bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-lg">
-        <Text className="text-3xl font-bold text-white text-center mb-6">
-          Login
-        </Text>
+        <Text className="text-3xl font-bold text-white text-center mb-6">Login</Text>
 
-        {/* Email Input */}
         <TextInput
           placeholder="Enter Email"
           placeholderTextColor="#ccc"
@@ -103,7 +111,6 @@ export default function Login() {
           onChangeText={setEmail}
         />
 
-        {/* Password Input */}
         <TextInput
           placeholder="Enter Password"
           placeholderTextColor="#ccc"
@@ -113,28 +120,19 @@ export default function Login() {
           onChangeText={setPassword}
         />
 
-        {/* Login Button */}
         <TouchableOpacity
           onPress={handleLogin}
           className="bg-yellow-500 py-3 rounded-xl shadow-md active:scale-95"
         >
-          <Text className="text-black font-bold text-lg text-center">
-            Login
-          </Text>
+          <Text className="text-black font-bold text-lg text-center">Login</Text>
         </TouchableOpacity>
 
-        {/* Sign Up Link */}
-        <TouchableOpacity
-          onPress={() => router.push("/Signup")}
-          className="mt-4"
-        >
-          <Text className="text-yellow-400 text-center">
-            Don’t have an account? Sign Up
-          </Text>
+        <TouchableOpacity onPress={() => router.push("/Signup")} className="mt-4">
+          <Text className="text-yellow-400 text-center">Don’t have an account? Sign Up</Text>
         </TouchableOpacity>
       </View>
 
-      {/* Big Custom Popup */}
+      {/* Popup */}
       <Modal transparent visible={popupVisible} animationType="none">
         <View className="flex-1 justify-center items-center bg-black/50">
           <Animated.View

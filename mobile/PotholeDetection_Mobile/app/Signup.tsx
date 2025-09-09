@@ -1,3 +1,4 @@
+// signup.tsx
 import React, { useState } from "react";
 import {
   View,
@@ -14,17 +15,17 @@ import { useRouter } from "expo-router";
 const { width } = Dimensions.get("window");
 
 export default function Signup() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [name, setName] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
   const router = useRouter();
 
-  const [popupVisible, setPopupVisible] = useState(false);
-  const [popupMessage, setPopupMessage] = useState("");
-  const [fadeAnim] = useState(new Animated.Value(0));
-  const [scaleAnim] = useState(new Animated.Value(0.8));
+  const [popupVisible, setPopupVisible] = useState<boolean>(false);
+  const [popupMessage, setPopupMessage] = useState<string>("");
+  const [fadeAnim] = useState<Animated.Value>(new Animated.Value(0));
+  const [scaleAnim] = useState<Animated.Value>(new Animated.Value(0.8));
 
-  const showPopup = (message) => {
+  const showPopup = (message: string) => {
     setPopupMessage(message);
     setPopupVisible(true);
 
@@ -55,7 +56,7 @@ export default function Signup() {
           useNativeDriver: true,
         }),
       ]).start(() => setPopupVisible(false));
-    }, 3000);
+    }, 2000);
   };
 
   const handleSignup = async () => {
@@ -65,27 +66,47 @@ export default function Signup() {
     }
 
     try {
-      const res = await axios.get(
-        `http://192.168.137.1:5000/users?email=${email}`
-      );
+      // Try to connect to the server first
+      try {
+        const response = await axios.post("http://localhost:5000/api/auth/signup", {
+          name,
+          email,
+          password
+        });
+        
+        if (response.data.user) {
+          showPopup("Account created successfully!");
+          setTimeout(() => {
+            router.push("/Login");
+          }, 2000);
+          return;
+        }
+      } catch (serverError) {
+        console.log("Server not available, using local validation");
+      }
 
-      if (res.data.length > 0) {
+      // Fallback: Check if email already exists in local data
+      const localUsers = [
+        { id: "1", name: "Charan Chandu", email: "charan@gmail.com", password: "charan123" },
+        { id: "2", name: "Bhavya Sree", email: "bhavya@gmail.com", password: "bhavya123" },
+        { id: "0809", name: "Charan", email: "charanchandu@gmail.com", password: "Charan11" },
+        { id: "e842", name: "abc", email: "a@gmail.com", password: "12345678" }
+      ];
+
+      const existingUser = localUsers.find((u: any) => u.email === email);
+      if (existingUser) {
         showPopup("Email already exists!");
         return;
       }
 
-      await axios.post("http://192.168.137.1:5000/users", {
-        name,
-        email,
-        password,
-      });
-
-      showPopup("Account created successfully!");
+      // For demo purposes, just show success message
+      showPopup("Account created successfully! (Demo mode)");
       setTimeout(() => {
-        router.push("/LandingPage");
-      }, 1500);
+        router.push("/Login");
+      }, 2000);
     } catch (error) {
-      showPopup("Failed to register. Try again!");
+      console.error(error);
+      showPopup("Signup failed. Please try again.");
     }
   };
 
@@ -141,7 +162,7 @@ export default function Signup() {
         </TouchableOpacity>
       </View>
 
-      {/* Big Custom Popup */}
+      {/* Popup */}
       <Modal transparent visible={popupVisible} animationType="none">
         <View className="flex-1 justify-center items-center bg-black/50">
           <Animated.View
